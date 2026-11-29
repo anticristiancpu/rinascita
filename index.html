@@ -493,6 +493,79 @@
     .lbph{height:min(calc(100vh - 230px),calc((100vw - 32px)*4/3))}
     .cmpgrid.uno .ph:not(.cur) .lab.r{top:auto;bottom:8px;right:auto;left:8px}
     .cmpgrid{gap:6px} }
+
+  /* ---------- allenamento ---------- */
+  .ales{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 12px;align-items:center;
+    padding:11px 4px;border-top:1px solid #1b2432}
+  .ales:first-child{border-top:0}
+  .ales .n{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;
+    background:#0d141d;border:1px solid var(--line);color:var(--dim)}
+  .ales .nm{font-size:15px;font-weight:700}
+  .ales .gr{font-size:11px;color:var(--dim2);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin-left:8px}
+  .ales .tg{font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .ales .ul{grid-column:2/4;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .ales .ul b{color:var(--txt);font-weight:600}
+  .ales .best{text-align:right;font-size:12px;color:var(--dim2);white-space:nowrap}
+  .ales .best b{display:block;font-size:15px;color:var(--txt);font-variant-numeric:tabular-nums}
+  .ales .nt{grid-column:2/4;font-size:12px;color:var(--dim2);font-style:italic}
+
+  .aled{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:#0e151f;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:end}
+  .aled .cmp{display:grid;grid-template-columns:2fr 1.2fr 1fr;gap:8px}
+  .aled .cmp2{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr) 2fr;gap:8px}
+  .aled label{font-size:10px;margin-bottom:3px}
+  .aled input,.aled select{padding:7px 9px;font-size:13px}
+  .aled .az{display:flex;gap:4px}
+  .aled .az button{padding:6px 9px}
+  @media(max-width:700px){ .aled .cmp{grid-template-columns:1fr 1fr} .aled .cmp>div:first-child{grid-column:1/-1}
+    .aled .cmp2{grid-template-columns:repeat(4,1fr)} .aled .cmp2>div:last-child{grid-column:1/-1}
+    .aled{grid-template-columns:1fr} .aled .az{grid-row:1;justify-content:flex-end} }
+
+  .alrun{border-color:var(--acc2);box-shadow:0 0 0 1px rgba(61,220,151,.2)}
+  .are{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#0e151f}
+  .are .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+  .are .hd b{font-size:15px}
+  .are .prev{font-size:12.5px;color:var(--dim);margin-bottom:8px;font-variant-numeric:tabular-nums}
+  .arset{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 40px 32px;gap:8px;align-items:center;margin-bottom:6px}
+  .arset .sn{font-size:12px;font-weight:800;color:var(--dim2);text-align:center}
+  .arset input{padding:9px 8px;font-size:16px;text-align:center;font-variant-numeric:tabular-nums}
+  .arset .ok{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#0d141d;color:var(--dim2);
+    font-size:17px;font-weight:800;cursor:pointer}
+  .arset .ok.on{background:rgba(61,220,151,.16);border-color:var(--acc2);color:var(--acc)}
+  .arset .x{background:none;border:0;color:var(--dim2);font-size:16px;cursor:pointer;padding:4px}
+  .arset .x:hover{color:var(--bad)}
+  .arhd{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 40px 32px;gap:8px;
+    font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim2);font-weight:700;text-align:center;margin-bottom:4px}
+  .are .pr{color:#06231a;background:var(--warn);border-radius:99px;font-size:10.5px;font-weight:800;padding:2px 7px;margin-left:6px;
+    text-transform:uppercase;letter-spacing:.05em}
+
+  .alog{border-top:1px solid #1b2432}
+  .alog:first-child{border-top:0}
+  .alog>button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;padding:11px 4px;border:0;
+    background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:8px}
+  .alog>button:hover{background:#111a26}
+  .alog .t{font-weight:700;font-size:15px}
+  .alog .t span{color:var(--dim2);font-weight:500;font-size:13px;margin-left:6px}
+  .alog .s{font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .alog .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;grid-row:span 2;align-self:center}
+  .alog .v small{display:block;font-size:11px;color:var(--dim2);font-weight:500}
+  .alog .det{padding:2px 4px 12px}
+  .alog .det .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:5px 0;font-size:13.5px;
+    border-bottom:1px dashed #1b2432;font-variant-numeric:tabular-nums}
+  .alog .det .r>span:last-child{color:var(--dim);text-align:right}
+  .alog .det .r b{font-weight:600}
+  .alog.pr .t::after{content:"record";margin-left:8px;color:#06231a;background:var(--warn);border-radius:99px;
+    font-size:10px;font-weight:800;padding:2px 7px;text-transform:uppercase;letter-spacing:.05em;vertical-align:2px}
+
+  .altimer{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);z-index:60;
+    background:#0d1520;border:1px solid var(--acc2);border-radius:99px;padding:9px 10px 9px 18px;display:flex;gap:12px;
+    align-items:center;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;box-shadow:0 10px 30px -8px #000;
+    transition:transform .25s,visibility .25s;pointer-events:none;visibility:hidden}
+  .altimer.on{transform:translateX(-50%);pointer-events:auto;visibility:visible}
+  .altimer.fine{border-color:var(--warn);color:var(--warn)}
+  .altimer small{font-size:11px;color:var(--dim2);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  .altimer button{background:#141c28;border:1px solid var(--line);color:var(--dim);border-radius:99px;padding:5px 10px;
+    font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -505,6 +578,7 @@
     <button data-t="reg"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Registro</button>
     <button data-t="circ"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v4M10 7v3M14 7v4M18 7v3"/></svg>Misure</button>
     <button data-t="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</button>
+    <button data-t="allen"><svg viewBox="0 0 24 24"><path d="M6.5 6v12M17.5 6v12M3 9v6M21 9v6M6.5 12h11"/></svg>Allenamento</button>
     <button data-t="foto"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto</button>
     <button data-t="mile"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Traguardi</button>
     <button data-t="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Impostazioni</button>
@@ -798,6 +872,64 @@
       <h2>Effetto delle abitudini sul peso <span class="r">calo medio settimanale</span></h2>
       <div id="effetto"></div>
     </div>
+  </section>
+
+  <!-- ============ ALLENAMENTO ============ -->
+  <section id="allen">
+    <div class="grid g4" id="alKpi" style="margin-bottom:12px"></div>
+
+    <!-- sessione in corso: si compila serie per serie, la bozza viene salvata a ogni modifica -->
+    <div class="card alrun" id="alRun" style="display:none;margin-bottom:12px">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <h2 style="margin:0" id="alRunTit">Allenamento</h2>
+        <span class="chip" id="alRunStato"></span>
+      </div>
+      <div class="grid g4">
+        <div class="field"><label>Data</label><input type="date" id="arData"></div>
+        <div class="field"><label>Durata (min)</label><input type="text" inputmode="numeric" id="arDurata" placeholder="opzionale"></div>
+        <div class="field" style="grid-column:span 2"><label>Note</label>
+          <input type="text" id="arNote" maxlength="200" placeholder="opzionale — come ti sentivi, palestra, dolori…"></div>
+      </div>
+      <div id="arEs"></div>
+      <div class="row" style="margin:4px 0 14px">
+        <input type="text" id="arAddNome" list="alNomi" placeholder="Aggiungi un esercizio solo per oggi…" style="flex:1;min-width:180px;padding:8px 10px;font-size:13px">
+        <button class="btn ghost sm" id="arAdd">＋ Aggiungi</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="arSalva">Salva allenamento</button>
+        <button class="btn ghost sm" id="arAnnulla">Annulla</button>
+        <button class="btn ghost sm" id="arElimina" style="color:var(--bad);border-color:#40282a;margin-left:auto;display:none">Elimina sessione</button>
+      </div>
+      <div class="hint">Le serie lasciate vuote non vengono registrate. La sessione si salva da sola mentre la
+        compili: puoi chiudere l'app e riprenderla. Spunta ✓ una serie per far partire il recupero.</div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <h2 style="margin:0">Scheda <span class="r" id="alSchedaN"></span></h2>
+        <div class="row" style="gap:6px">
+          <button class="btn ghost sm" id="alModifica">Modifica scheda</button>
+          <button class="btn sm" id="alInizia">▶ Inizia allenamento</button>
+        </div>
+      </div>
+      <div class="sel" id="alGiorni" style="margin-bottom:12px"></div>
+      <div id="alScheda"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <h2>Logbook <span class="r" id="alLogN"></span></h2>
+      <div id="alLog"></div>
+    </div>
+
+    <div class="card">
+      <h2>Progressi <span class="r" id="alProgN"></span></h2>
+      <div class="field" style="max-width:420px"><select id="alProgSel"></select></div>
+      <svg class="chart" id="chartAl" style="height:220px"></svg>
+      <div class="legend" id="legAl"></div>
+      <div id="alProgDet"></div>
+    </div>
+    <datalist id="alNomi"></datalist>
+    <div class="altimer" id="alTimer"></div>
   </section>
 
   <!-- ============ FOTO ============ -->
@@ -1095,7 +1227,7 @@ let RANGE = "prog", RANGEC = "all", METS = ["bf","muscolo"], IMP = null, apriFor
 function base(){
   return {altezza:SEED.altezza, pesoObiettivo:SEED.pesoObiettivo,
           inizio:SEED.inizio, fine:SEED.fine, mis:[], giorni:{}, foto:[],
-          sesso:"m", prom:{peso:7, misure:14, foto:28}, fasi:[]};
+          sesso:"m", prom:{peso:7, misure:14, foto:28}, fasi:[], allen:[], alBozza:null};
 }
 function loadLocal(){
   try{
@@ -1142,9 +1274,9 @@ async function boot(){
   if(!S.giorni) S.giorni = {};
   if(!Array.isArray(S.foto)) S.foto = [];
   if(!Array.isArray(S.fasi)) S.fasi = [];
-  const seme = fixCirc();
-  initForm(); initSel(); initCal(); initCirc(); initFasi(); initFoto(); initDash(); render(); stato();
-  if(seme) save();
+  const seme = fixCirc(), semeA = fixAllen();
+  initForm(); initSel(); initCal(); initCirc(); initFasi(); initAllen(); initFoto(); initDash(); render(); stato();
+  if(seme || semeA) save();
 }
 /* Le misure del foglio di calcolo entrano una volta sola: se l'utente le cancella tutte resta []. */
 function fixCirc(){
@@ -1256,7 +1388,7 @@ function render(){
   renderStats(s); renderUltima(tutte);
   chartWeight(); chartComp();
   renderTable(tutte); renderLast(tutte);
-  renderMiles(); renderVitaTraguardi(); renderStreaks(); renderCal(); renderFasi(); renderEffetto(); renderCirc(); renderFoto(); renderDash();
+  renderMiles(); renderVitaTraguardi(); renderStreaks(); renderCal(); renderFasi(); renderEffetto(); renderCirc(); renderAllen(); renderFoto(); renderDash();
   $("#sSesso").value = S.sesso==="f" ? "f" : "m";
   const pr = S.prom||{};
   $("#pPeso").value = pr.peso||0; $("#pMisure").value = pr.misure||0; $("#pFoto").value = pr.foto||0;
@@ -2279,6 +2411,14 @@ function renderRiepilogo(){
     `${n} giorn${n===1?"o":"i"} di streak <span style="color:var(--dim2);font-size:12px;font-weight:500">(record ${streakRecord(comp7)})</span>`,
     `ultimi 7 giorni: dieta ${sett("dieta")} · allenamento ${sett("allen")} · passi ${sett("passi")} · sgarri ${sett("sgarro")}`);
 
+  /* allenamento */
+  const als = alSort(), alu = als[als.length-1], alp = prossimoGiorno();
+  const al7 = als.filter(x=>x.data>piuGiorni(today(),-7));
+  riga("allen", "#ff8a65", "↑", "Allenamento",
+    alu ? `${esc(alu.gnome||"Allenamento libero")} <span style="color:var(--dim2);font-size:12px;font-weight:500">· ${fmtL(alu.data)}</span>` : "Nessun allenamento",
+    (alu ? `ultimi 7 giorni: ${al7.length} session${al7.length===1?"e":"i"} · ${mig(al7.reduce((t,x)=>t+volS(x),0))} kg di volume` : "Segna carichi e serie dalla sezione Allenamento")
+    + (alp ? ` · prossimo: ${esc(alp.nome)}` : ""));
+
   /* traguardi */
   const ms = milestones(), fatti = ms.filter(m=>m.hit).length, nx = ms.find(m=>m.next);
   riga("mile", "#b388f5", "★", "Traguardi",
@@ -2641,7 +2781,7 @@ const nomeMese = m => { const [Y,M] = m.split("-").map(Number);
 function mesiDisponibili(){
   const set = new Set();
   S.mis.forEach(m=>set.add(m.data.slice(0,7))); S.circ.forEach(s=>set.add(s.data.slice(0,7)));
-  S.foto.forEach(s=>set.add(s.data.slice(0,7)));
+  S.foto.forEach(s=>set.add(s.data.slice(0,7))); (S.allen||[]).forEach(s=>set.add(s.data.slice(0,7)));
   Object.keys(S.giorni||{}).forEach(d=>(S.giorni[d]||[]).length && set.add(d.slice(0,7)));
   return [...set].filter(m=>m<=today().slice(0,7)).sort().reverse();
 }
@@ -2709,6 +2849,18 @@ function disegnaReport(m){
   }
 
   /* fasi che toccano il mese */
+  /* allenamento */
+  const alm = alSort().filter(x=>nel(x.data));
+  if(alm.length){
+    const rec = records(), rr = [...new Set(alm.flatMap(x=>rec[x.id]||[]))];
+    const gg = {}; alm.forEach(x=>{ const n = x.gnome||"Libero"; gg[n] = (gg[n]||0)+1; });
+    h += sez("Allenamento", `<div class="rkpi">${kpi("Sessioni", alm.length, Object.keys(gg).map(n=>`${esc(n)} ${gg[n]}`).join(" · "))
+      + kpi("Volume", mig(alm.reduce((t,x)=>t+volS(x),0))+" kg", "kg × ripetizioni")
+      + kpi("Serie", alm.reduce((t,x)=>t+setTot(x),0), "")
+      + kpi("Record", rr.length, "")}</div>`
+      + (rr.length ? `<div class="rn">Nuovi record: ${rr.map(esc).join(", ")}.</div>` : ""));
+  }
+
   const fm = fasiOrd().filter(f=> f.inizio<=fine && f.fine>=ini);
   if(fm.length) h += sez("Fasi", fm.map(f=>{
     const rr = (f.ob||[]).map(o=>valuta(f,o));
@@ -3541,6 +3693,512 @@ function initFoto(){
   });
 }
 
+/* ================= allenamento: scheda e logbook ================= */
+/* La scheda di partenza, da Scheda.xlsx. Il foglio non aveva serie e ripetizioni: si impostano da Modifica scheda.
+   Il numero dopo "Cardio" sono i km. */
+const SEED_SCHEDA = [
+  {nome:"Petto e bicipiti", es:[["Panca piana","Petto"],["Croci","Petto"],["Distensioni con manubri","Petto"],
+    ["Chest press","Petto"],["Curl con bilanciere","Bicipiti"],["Curl alternato","Bicipiti"],["Hammer curl","Bicipiti"],["Cardio","Cardio",5]]},
+  {nome:"Spalle e tricipiti", es:[["Military press","Spalle"],["Alzate laterali","Spalle"],["Tirate al mento","Spalle"],
+    ["Shrugs","Trapezio"],["Tricipiti al cavo alto","Tricipiti"],["French press alternato in piedi","Tricipiti"],["Dips","Tricipiti"],["Cardio","Cardio",5]]},
+  {nome:"Dorso", es:[["Lat machine","Dorso"],["Rematore al cavo alto","Dorso"],["Rematore con bilanciere","Dorso"],
+    ["Rematore poggiato alla panca","Dorso"],["Stacchi","Dorso/Gambe"],["Cardio","Cardio",5]]},
+  {nome:"Gambe", es:[["Squat","Gambe"],["Leg extension","Gambe"],["Leg curl","Gambe"],["Cardio","Cardio",5]]},
+  {nome:"Cardio", es:[["Cardio","Cardio",10]]}
+];
+const alId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const nuovoEs = (nome, gruppo, km) => ({id:alId(), nome:nome||"", gruppo:gruppo||"", tipo:km?"cardio":"forza",
+  serie:"", rip:"", rec:"", km:km?String(km):"", note:""});
+
+/* Come le misure: la scheda del foglio entra una volta sola, poi è dell'utente. */
+function fixAllen(){
+  if(!Array.isArray(S.allen)) S.allen = [];
+  if(S.alBozza===undefined) S.alBozza = null;
+  if(S.scheda && Array.isArray(S.scheda.giorni)) return false;
+  S.scheda = {giorni: SEED_SCHEDA.map(g=>({id:alId(), nome:g.nome, es:g.es.map(x=>nuovoEs(x[0],x[1],x[2]))}))};
+  return true;
+}
+
+const pn   = v => { if(v==null||v==="") return null; const x = parseFloat(String(v).replace(",",".")); return isNaN(x) ? null : x; };
+const kgf  = v => String(Math.round(v*100)/100).replace(".",",");
+const mig  = v => Math.round(v).toLocaleString("it-IT");
+const chiave = n => String(n||"").trim().toLowerCase();
+/* 1RM stimato (Epley), oltre le 12 ripetizioni la stima perde senso */
+const e1rm = x => x.kg>0 && x.rip>0 ? (x.rip===1 ? x.kg : x.kg*(1+Math.min(x.rip,12)/30)) : 0;
+const passo = m => { const t = Math.round(m*60); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0"); };
+const alSort = () => [...S.allen].sort((a,b)=> a.data<b.data?-1:a.data>b.data?1:0);
+const alGiorni = () => S.scheda.giorni;
+const volEs  = e => e.tipo==="cardio" ? 0 : e.set.reduce((t,x)=>t+(x.kg||0)*(x.rip||0), 0);
+const volS   = s => s.es.reduce((t,e)=>t+volEs(e), 0);
+const maxKg  = e => Math.max(0, ...e.set.map(x=>x.kg||0));
+const maxRip = e => Math.max(0, ...e.set.map(x=>x.rip||0));
+const setTot = s => s.es.reduce((t,e)=>t+(e.tipo==="cardio"?1:e.set.length), 0);
+/* la grandezza che conta per un esercizio: 1RM stimato, le ripetizioni a corpo libero, i km per il cardio */
+const metrica = e => e.tipo==="cardio" ? (e.km||0) : maxKg(e)>0 ? Math.max(...e.set.map(e1rm)) : maxRip(e);
+function cardioStr(e){
+  const p = [];
+  if(e.km) p.push(kgf(e.km)+" km");
+  if(e.min) p.push(Math.round(e.min)+" min");
+  if(e.km && e.min) p.push(passo(e.min/e.km)+" /km");
+  return p.join(" · ");
+}
+const setStr = e => e.tipo==="cardio" ? cardioStr(e)
+  : e.set.map(x=> x.kg>0 ? `${kgf(x.kg)}×${x.rip}` : `${x.rip} rip`).join(" · ");
+const target = e => e.tipo==="cardio" ? (e.km ? `${e.km} km` : "")
+  : [e.serie && e.rip ? `${e.serie} × ${e.rip}` : e.serie ? `${e.serie} serie` : e.rip ? `${e.rip} rip` : "",
+     e.rec ? `rec ${e.rec} s` : ""].filter(Boolean).join(" · ");
+
+/* tutte le volte che un esercizio è stato fatto, in ordine: lo storico è legato al nome */
+function storico(nome, salta){
+  const k = chiave(nome), out = [];
+  alSort().forEach(s=>{ if(s.id===salta) return; s.es.forEach(e=>{ if(chiave(e.nome)===k) out.push({data:s.data, s, e}); }); });
+  return out;
+}
+/* per ogni sessione, gli esercizi in cui ha battuto tutte le precedenti (la prima volta non è un record) */
+function records(){
+  const best = {}, out = {};
+  alSort().forEach(s=>{
+    const r = [];
+    s.es.forEach(e=>{
+      if(e.tipo==="cardio") return;
+      const k = chiave(e.nome), m = metrica(e);
+      if(!m) return;
+      if(best[k]!=null && m > best[k]+1e-9) r.push(e.nome);
+      if(best[k]==null || m>best[k]) best[k] = m;
+    });
+    out[s.id] = r;
+  });
+  return out;
+}
+/* il giorno che tocca: quello dopo l'ultimo fatto */
+function prossimoGiorno(){
+  const g = alGiorni(); if(!g.length) return null;
+  const ss = alSort().filter(s=>g.some(x=>x.id===s.gid));
+  if(!ss.length) return g[0];
+  const i = g.findIndex(x=>x.id===ss[ss.length-1].gid);
+  return g[(i+1)%g.length];
+}
+const nomiNoti = () => {
+  const m = new Map();
+  alGiorni().forEach(g=>g.es.forEach(e=>e.nome && m.set(chiave(e.nome), e)));
+  S.allen.forEach(s=>s.es.forEach(e=>!m.has(chiave(e.nome)) && m.set(chiave(e.nome), e)));
+  return [...m.values()];
+};
+
+let alG = null, alEdit = false, alAperto = null, alProg = "", alMostra = 12;
+
+function renderAllen(){
+  if(!S.scheda) return;
+  const g = alGiorni();
+  if(!g.some(x=>x.id===alG)){ const p = prossimoGiorno(); alG = p ? p.id : null; }
+  $("#alNomi").innerHTML = nomiNoti().map(e=>`<option value="${esc(e.nome)}">`).join("");
+  renderAlKpi(); renderAlGiorni(); renderAlScheda(); renderAlRun(); renderAlLog(); renderAlProg();
+}
+
+function renderAlKpi(){
+  const ss = alSort(), u = ss[ss.length-1], oggi = today(), rec = records();
+  const tra = (a,b) => ss.filter(s=>s.data>piuGiorni(oggi,-a) && s.data<=piuGiorni(oggi,-b));
+  const v7 = tra(7,0).reduce((t,s)=>t+volS(s),0), v14 = tra(14,7).reduce((t,s)=>t+volS(s),0);
+  const r30 = [...new Set(ss.filter(s=>s.data>piuGiorni(oggi,-30)).flatMap(s=>rec[s.id]||[]))];
+  const mese = ss.filter(s=>s.data.slice(0,7)===oggi.slice(0,7)).length;
+  const k = (l,v,n) => `<div class="card kpi"><div class="lbl">${l}</div><div class="val">${v}</div><div class="note">${n}</div></div>`;
+  const fa = u ? days(u.data, oggi) : 0;
+  $("#alKpi").innerHTML =
+      k("Sessioni", ss.length, `questo mese ${mese} · ultimi 7 giorni ${tra(7,0).length}`)
+    + k("Ultimo allenamento", u ? fmt(u.data) : "—",
+        u ? `${esc(u.gnome||"Libero")} · ${fa===0?"oggi":fa===1?"ieri":fa+" giorni fa"}` : "registra la prima sessione")
+    + k("Volume 7 giorni", v7>=1000 ? num(v7/1000)+'<small>t</small>' : mig(v7)+'<small>kg</small>',
+        v14 ? `settimana prima ${v14>=1000?num(v14/1000)+" t":mig(v14)+" kg"}` : "kg × ripetizioni")
+    + k("Record in 30 giorni", r30.length, r30.length ? `esercizi migliorati: ${esc(r30.slice(-3).join(", "))}` : "nessun nuovo massimale");
+  const pg = prossimoGiorno();
+  $("#alSchedaN").textContent = g_n(alGiorni().length) + (pg ? ` · prossimo: ${pg.nome}` : "");
+}
+const g_n = n => `${n} giorn${n===1?"o":"i"}`;
+
+function renderAlGiorni(){
+  const pg = prossimoGiorno();
+  $("#alGiorni").innerHTML = alGiorni().map((g,i)=>`<button data-alg="${g.id}" class="${g.id===alG?"on":""}">${i+1} · ${esc(g.nome||"Senza nome")}${
+    pg && pg.id===g.id ? ' <span style="color:var(--acc)">•</span>' : ""}</button>`).join("")
+    + (alEdit ? `<button data-galadd="1">＋ Nuovo giorno</button>` : "");
+  $("#alModifica").textContent = alEdit ? "Fine modifiche" : "Modifica scheda";
+  $("#alModifica").className = alEdit ? "btn sm" : "btn ghost sm";
+  $("#alInizia").style.display = alEdit ? "none" : "";
+}
+
+function renderAlScheda(){
+  const el = $("#alScheda"), g = alGiorni().find(x=>x.id===alG);
+  if(!g){ el.innerHTML = `<div class="empty">La scheda è vuota. ${alEdit ? "Usa <b>＋ Nuovo giorno</b>." : "Usa <b>Modifica scheda</b> per creare il primo giorno."}</div>`; return; }
+  if(alEdit){ el.innerHTML = alEditHtml(g); return; }
+  if(!g.es.length){ el.innerHTML = '<div class="empty">Nessun esercizio in questo giorno: aggiungili da <b>Modifica scheda</b>.</div>'; return; }
+  el.innerHTML = g.es.map((e,i)=>{
+    const st = storico(e.nome), ul = st[st.length-1], t = target(e);
+    let best = "";
+    if(st.length && e.tipo!=="cardio"){
+      const mk = Math.max(...st.map(x=>maxKg(x.e)));
+      best = mk>0 ? `<div class="best">max<b>${kgf(mk)} kg</b></div>` : `<div class="best">max<b>${Math.max(...st.map(x=>maxRip(x.e)))} rip</b></div>`;
+    }else if(st.length) best = `<div class="best">max<b>${kgf(Math.max(...st.map(x=>x.e.km||0)))} km</b></div>`;
+    return `<div class="ales"><span class="n">${i+1}</span>
+      <div><span class="nm">${esc(e.nome)}</span><span class="gr">${esc(e.gruppo)}</span>${t?`<div class="tg">${t}</div>`:""}</div>${best}
+      <div class="ul">${ul ? `ultima volta ${fmt(ul.data)}: <b>${setStr(ul.e)}</b>` : "mai registrato"}</div>
+      ${e.note ? `<div class="nt">${esc(e.note)}</div>` : ""}</div>`;
+  }).join("");
+}
+
+function alEditHtml(g){
+  const gi = alGiorni().indexOf(g), grp = [...new Set(nomiNoti().map(e=>e.gruppo).filter(Boolean))];
+  const inp = (i,f,v,ph,extra) => `<input data-ae="${f}" data-i="${i}" value="${esc(v)}" placeholder="${ph||""}" ${extra||""}>`;
+  return `<datalist id="alGrp">${grp.map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
+    <div class="row" style="align-items:flex-end;margin-bottom:12px">
+      <div class="field" style="flex:1;min-width:200px;margin:0"><label>Nome del giorno</label>
+        <input id="alGNome" value="${esc(g.nome)}" maxlength="50" placeholder="es. Petto e bicipiti"></div>
+      <button class="btn ghost sm" data-gm="-1" ${gi===0?"disabled":""} title="Sposta prima">←</button>
+      <button class="btn ghost sm" data-gm="1" ${gi===alGiorni().length-1?"disabled":""} title="Sposta dopo">→</button>
+      <button class="btn ghost sm" data-gdel="1" style="color:var(--bad);border-color:#40282a">Elimina giorno</button>
+    </div>
+    ${g.es.map((e,i)=>`<div class="aled">
+      <div class="cmp">
+        <div><label>Esercizio ${i+1}</label>${inp(i,"nome",e.nome,"nome dell'esercizio",'list="alNomi"')}</div>
+        <div><label>Gruppo</label>${inp(i,"gruppo",e.gruppo,"es. Petto",'list="alGrp"')}</div>
+        <div><label>Tipo</label><select data-ae="tipo" data-i="${i}">
+          <option value="forza"${e.tipo!=="cardio"?" selected":""}>Pesi</option>
+          <option value="cardio"${e.tipo==="cardio"?" selected":""}>Cardio</option></select></div>
+      </div>
+      <div class="az">
+        <button class="btn ghost sm" data-em="-1" data-i="${i}" ${i===0?"disabled":""} title="Sposta su">↑</button>
+        <button class="btn ghost sm" data-em="1" data-i="${i}" ${i===g.es.length-1?"disabled":""} title="Sposta giù">↓</button>
+        <button class="btn ghost sm" data-esost="${i}" title="Sostituisci con un altro esercizio">⇄</button>
+        <button class="btn ghost sm" data-edel="${i}" title="Togli dalla scheda" style="color:var(--bad)">✕</button>
+      </div>
+      <div class="cmp2">${e.tipo==="cardio"
+        ? `<div><label>Km</label>${inp(i,"km",e.km,"5",'inputmode="decimal"')}</div><div></div><div></div><div></div>`
+        : `<div><label>Serie</label>${inp(i,"serie",e.serie,"3",'inputmode="numeric"')}</div>
+           <div><label>Ripetizioni</label>${inp(i,"rip",e.rip,"8-10")}</div>
+           <div><label>Recupero (s)</label>${inp(i,"rec",e.rec,"90",'inputmode="numeric"')}</div><div></div>`}
+        <div><label>Note</label>${inp(i,"note",e.note,"presa, macchina, tempo…")}</div>
+      </div></div>`).join("")}
+    <div class="row" style="margin-top:4px"><button class="btn ghost sm" data-eadd="1">＋ Aggiungi esercizio</button></div>
+    <div class="hint">Le modifiche si salvano da sole. Per sostituire un esercizio cambiagli il nome o usa ⇄:
+      i carichi restano legati al nome, così tornando a un esercizio già fatto ritrovi il suo storico.</div>`;
+}
+
+/* ---- sessione in corso ---- */
+function bozzaDa(g){
+  return {data:today(), gid:g?g.id:"", gnome:g?g.nome:"Allenamento libero", durata:"", note:"", inizio:Date.now(),
+    es:(g?g.es:[]).filter(e=>e.nome).map(esBozza)};
+}
+function esBozza(e){
+  const st = storico(e.nome), ul = st[st.length-1];
+  const n = parseInt(e.serie) || (ul && ul.e.set ? ul.e.set.length : 0) || 3;
+  return {nome:e.nome, gruppo:e.gruppo||"", tipo:e.tipo||"forza", rip:e.rip||"", rec:e.rec||"",
+    km:"", min:"", tkm:e.km||"", set:e.tipo==="cardio" ? [] : Array.from({length:n},()=>({kg:"",rip:"",ok:false}))};
+}
+const bozzaVuota = b => b.es.every(e=> !e.km && !e.min && e.set.every(x=>!x.kg && !x.rip));
+
+function renderAlRun(){
+  const b = S.alBozza, box = $("#alRun");
+  if(!b){ box.style.display = "none"; return; }
+  box.style.display = "";
+  $("#alRunTit").textContent = (b.id ? "Modifica · " : "") + (b.gnome || "Allenamento");
+  $("#arData").value = b.data; $("#arDurata").value = b.durata||""; $("#arNote").value = b.note||"";
+  $("#arElimina").style.display = b.id ? "" : "none";
+  const fatte = b.es.reduce((t,e)=>t+e.set.filter(x=>x.ok).length,0), tot = b.es.reduce((t,e)=>t+e.set.length,0);
+  $("#alRunStato").textContent = b.id ? "sessione salvata" : `${fatte} di ${tot} serie`;
+  $("#alRunStato").className = "chip" + (tot && fatte===tot ? " ok" : "");
+  $("#arEs").innerHTML = b.es.length ? b.es.map((e,i)=>arEsHtml(b,e,i)).join("")
+    : '<div class="empty" style="margin-bottom:10px">Nessun esercizio: aggiungine uno qui sotto.</div>';
+}
+function arEsHtml(b, e, i){
+  const st = storico(e.nome, b.id).filter(x=>x.data<=b.data), ul = st[st.length-1];
+  const t = target(e.tipo==="cardio" ? {tipo:"cardio", km:e.tkm} : {serie:e.set.length, rip:e.rip, rec:e.rec});
+  const prev = ul ? `ultima volta ${fmt(ul.data)}: <b>${setStr(ul.e)}</b>` : "prima volta";
+  const hd = `<div class="hd"><b>${esc(e.nome)}</b><span class="tg" style="font-size:12.5px;color:var(--dim)">${t}</span></div>
+    <div class="prev">${prev}</div>`;
+  const piedi = `<button class="btn ghost sm" data-rrm="${i}" style="margin-left:auto;color:var(--dim2)">Togli</button>`;
+  if(e.tipo==="cardio"){
+    const km = pn(e.km), mn = pn(e.min);
+    return `<div class="are">${hd}<div class="grid g4" style="gap:8px">
+      <div><label>Km</label><input data-rf="km" data-e="${i}" value="${esc(e.km)}" inputmode="decimal" placeholder="${esc(e.tkm||(ul&&ul.e.km?kgf(ul.e.km):""))}"></div>
+      <div><label>Minuti</label><input data-rf="min" data-e="${i}" value="${esc(e.min)}" inputmode="decimal" placeholder="${ul&&ul.e.min ? Math.round(ul.e.km && pn(e.tkm) ? ul.e.min/ul.e.km*pn(e.tkm) : ul.e.min) : ""}"></div>
+      <div><label>Passo</label><div class="letto" data-passo="${i}">${km&&mn ? passo(mn/km)+" /km" : "—"}</div></div></div>
+      <div class="row" style="margin-top:8px"><button class="btn ghost sm" data-rcc="${i}">✓ Usa i valori suggeriti</button>${piedi}</div></div>`;
+  }
+  const rif = j => { const p = ul && ul.e.set ? (ul.e.set[j] || ul.e.set[ul.e.set.length-1]) : null;
+    return p ? {kg:p.kg>0?kgf(p.kg):"", rip:String(p.rip)} : {kg:"", rip:String(e.rip||"").split(/[-–\/]/).pop().trim()}; };
+  const righe = e.set.map((x,j)=>{ const p = rif(j);
+    return `<div class="arset"><span class="sn">${j+1}</span>
+      <input data-rf="kg" data-e="${i}" data-s="${j}" value="${esc(x.kg)}" inputmode="decimal" placeholder="${esc(p.kg)}">
+      <input data-rf="rip" data-e="${i}" data-s="${j}" value="${esc(x.rip)}" inputmode="numeric" placeholder="${esc(p.rip)}">
+      <button class="ok${x.ok?" on":""}" data-rok="${i}" data-s="${j}" title="Serie fatta">✓</button>
+      <button class="x" data-rxs="${i}" data-s="${j}" title="Togli la serie">✕</button></div>`; }).join("");
+  return `<div class="are">${hd}<div class="arhd"><span>#</span><span>kg</span><span>rip</span><span></span><span></span></div>${righe}
+    <div class="row" style="margin-top:4px"><button class="btn ghost sm" data-radd="${i}">＋ Serie</button>
+      ${ul ? `<button class="btn ghost sm" data-rcp="${i}">Come l'ultima volta</button>` : ""}${piedi}</div></div>`;
+}
+/* il segnaposto è il valore dell'ultima volta: spuntando una serie vuota lo si conferma */
+function placeholderDi(i,j,f){ const x = $(`#arEs input[data-rf="${f}"][data-e="${i}"][data-s="${j}"]`); return x ? x.placeholder : ""; }
+
+function salvaBozza(){ save(); }
+
+function salvaAllen(){
+  const b = S.alBozza; if(!b) return;
+  if(!b.data) return toast("Inserisci la data",1);
+  const es = b.es.map(e=>{
+    if(e.tipo==="cardio"){
+      const km = pn(e.km), min = pn(e.min);
+      return km||min ? {nome:e.nome, gruppo:e.gruppo, tipo:"cardio", km:km||0, min:min||0} : null;
+    }
+    const set = e.set.map(x=>({kg:Math.max(0,pn(x.kg)||0), rip:Math.round(pn(x.rip)||0)})).filter(x=>x.rip>0);
+    return set.length ? {nome:e.nome, gruppo:e.gruppo, tipo:"forza", set} : null;
+  }).filter(Boolean);
+  if(!es.length) return toast("Compila almeno una serie: servono le ripetizioni",1);
+  const auto = b.inizio && !b.id ? Math.round((Date.now()-b.inizio)/6e4) : 0;
+  const s = {id:b.id||alId(), data:b.data, gid:b.gid||"", gnome:b.gnome||"", es,
+    durata: pn(b.durata) || (auto>=5 && auto<=300 ? auto : null), note:(b.note||"").trim()};
+  const i = S.allen.findIndex(x=>x.id===s.id);
+  if(i>=0) S.allen[i] = s; else S.allen.push(s);
+  /* il giorno finisce anche nel calendario, come allenamento */
+  const tg = tagsDi(s.data);
+  if(tg.indexOf("allen")<0) S.giorni[s.data] = TAG.filter(t=>tg.indexOf(t.k)>=0 || t.k==="allen").map(t=>t.k);
+  S.alBozza = null; fermaTimer();
+  const r = records()[s.id] || [];
+  save(); render();
+  toast(r.length ? `Salvato · nuovo record: ${r.join(", ")}` : "Allenamento salvato");
+}
+
+/* ---- recupero ---- */
+let alT = null;
+function avviaTimer(sec){
+  fermaTimer();
+  alT = {fine: Date.now()+sec*1000, id: setInterval(tickTimer, 250)};
+  tickTimer();
+}
+function tickTimer(){
+  const el = $("#alTimer"); if(!alT) return;
+  const r = Math.round((alT.fine-Date.now())/1000);
+  if(r <= -4){ fermaTimer(); return; }
+  if(r <= 0 && !alT.suonato){ alT.suonato = true; try{ navigator.vibrate && navigator.vibrate([250,120,250]); }catch(e){} }
+  el.className = "altimer on" + (r<=0 ? " fine" : "");
+  el.innerHTML = r>0 ? `<small>Recupero</small>${passo(r/60)}<button data-tt="30">+30 s</button><button data-tt="0">✕</button>`
+                     : `Recupero finito<button data-tt="0">✕</button>`;
+}
+function fermaTimer(){ if(alT) clearInterval(alT.id); alT = null; const el = $("#alTimer"); if(el) el.className = "altimer"; }
+
+/* ---- logbook ---- */
+function renderAlLog(){
+  const ss = alSort().reverse(), rec = records(), el = $("#alLog");
+  $("#alLogN").textContent = ss.length ? `${ss.length} session${ss.length===1?"e":"i"}` : "";
+  if(!ss.length){ el.innerHTML = '<div class="empty">Ancora nessun allenamento. Scegli il giorno della scheda e premi <b>▶ Inizia allenamento</b>.</div>'; return; }
+  el.innerHTML = ss.slice(0, alMostra).map(s=>{
+    const r = rec[s.id]||[], v = volS(s), ap = alAperto===s.id, km = s.es.reduce((t,e)=>t+(e.km||0),0);
+    const wd = parse(s.data).toLocaleDateString("it-IT",{weekday:"short"});
+    return `<div class="alog${r.length?" pr":""}"><button data-alog="${s.id}">
+      <div class="t">${esc(s.gnome||"Allenamento libero")}<span>${wd} ${fmtL(s.data)}</span></div>
+      <div class="v">${v ? mig(v)+" kg<small>volume</small>" : km ? kgf(km)+" km<small>distanza</small>" : "—"}</div>
+      <div class="s">${s.es.length} eserciz${s.es.length===1?"io":"i"} · ${setTot(s)} serie${s.durata?` · ${Math.round(s.durata)} min`:""}</div></button>
+      ${ap ? `<div class="det">${s.es.map(e=>`<div class="r"><b>${esc(e.nome)}${r.indexOf(e.nome)>=0?'<span class="tag warn" style="margin-left:7px">record</span>':""}</b>
+        <span>${setStr(e)}</span></div>`).join("")}
+        ${s.note ? `<div class="hint" style="margin-top:8px">${esc(s.note)}</div>` : ""}
+        <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-aledit="${s.id}">Modifica</button>
+          <button class="btn ghost sm" data-alrip="${s.id}">Ripeti oggi</button></div></div>` : ""}</div>`;
+  }).join("") + (ss.length>alMostra ? `<div class="row" style="justify-content:center;margin-top:8px">
+    <button class="btn ghost sm" data-almore="1">Mostra altre ${Math.min(12, ss.length-alMostra)}</button></div>` : "");
+}
+
+/* ---- progressi di un esercizio ---- */
+function renderAlProg(){
+  const m = new Map();
+  alSort().forEach(s=>s.es.forEach(e=>{ const k = chiave(e.nome); if(!m.has(k)) m.set(k,{nome:e.nome, n:0}); m.get(k).n++; }));
+  const lista = [...m.values()].sort((a,b)=>b.n-a.n || a.nome.localeCompare(b.nome));
+  const sel = $("#alProgSel");
+  $("#alProgN").textContent = lista.length ? `${lista.length} eserciz${lista.length===1?"io":"i"} registrat${lista.length===1?"o":"i"}` : "";
+  if(!lista.length){
+    sel.style.display = "none"; $("#legAl").innerHTML = ""; $("#alProgDet").innerHTML = "";
+    grafLinee($("#chartAl"), [], "", {vuoto:"I progressi compaiono dopo i primi allenamenti"}); return;
+  }
+  sel.style.display = "";
+  if(!lista.some(x=>chiave(x.nome)===chiave(alProg))) alProg = lista[0].nome;
+  sel.innerHTML = lista.map(x=>`<option value="${esc(x.nome)}"${chiave(x.nome)===chiave(alProg)?" selected":""}>${esc(x.nome)} (${x.n})</option>`).join("");
+  const st = storico(alProg), ca = st[st.length-1].e.tipo==="cardio", conKg = !ca && st.some(x=>maxKg(x.e)>0);
+  const leg = (c,t,dash) => `<span><i style="background:${c}${dash?";opacity:.7":""}"></i>${t}</span>`;
+  let serie, un, righe = [];
+  if(ca){
+    serie = [{c:"#5aa9e6", pts:st.filter(x=>x.e.km).map(x=>[x.data, x.e.km])}];
+    un = "km"; $("#legAl").innerHTML = leg("#5aa9e6","distanza (km)");
+    const pm = st.filter(x=>x.e.km&&x.e.min), bp = pm.length ? pm.reduce((a,b)=> b.e.min/b.e.km < a.e.min/a.e.km ? b : a) : null;
+    righe.push(riga2("Distanza massima", `${kgf(Math.max(...st.map(x=>x.e.km||0)))} km`));
+    if(bp) righe.push(riga2("Passo migliore", `${passo(bp.e.min/bp.e.km)} /km · ${fmtL(bp.data)}`));
+    righe.push(riga2("Km totali", kgf(st.reduce((t,x)=>t+(x.e.km||0),0))));
+  }else if(conKg){
+    const w = st.filter(x=>maxKg(x.e)>0);
+    serie = [{c:"#3ddc97", pts:w.map(x=>[x.data, Math.round(metrica(x.e)*10)/10])},
+             {c:"#5aa9e6", pts:w.map(x=>[x.data, maxKg(x.e)]), dash:"5 4"}];
+    un = "kg"; $("#legAl").innerHTML = leg("#3ddc97","1RM stimato") + leg("#5aa9e6","carico massimo",1);
+    const top = w.reduce((a,b)=> metrica(b.e)>metrica(a.e) ? b : a), p0 = w[0], u = w[w.length-1];
+    const ts = top.e.set.reduce((a,b)=> e1rm(b)>e1rm(a) ? b : a);
+    righe.push(riga2("Miglior serie", `${kgf(ts.kg)} kg × ${ts.rip} · ${fmtL(top.data)}`));
+    righe.push(riga2("1RM stimato", `${kgf(Math.round(metrica(top.e)*10)/10)} kg${w.length>1 ? ` <span style="color:var(--dim2);font-size:12px">dalla prima volta</span> ${delta(metrica(u.e)-metrica(p0.e),1)}` : ""}`));
+    righe.push(riga2("Volume massimo in una sessione", `${mig(Math.max(...st.map(x=>volEs(x.e))))} kg`));
+  }else{
+    serie = [{c:"#3ddc97", pts:st.map(x=>[x.data, maxRip(x.e)])}];
+    un = "rip"; $("#legAl").innerHTML = leg("#3ddc97","ripetizioni massime in una serie");
+    righe.push(riga2("Record", `${Math.max(...st.map(x=>maxRip(x.e)))} ripetizioni`));
+    righe.push(riga2("Ripetizioni totali", mig(st.reduce((t,x)=>t+x.e.set.reduce((a,b)=>a+b.rip,0),0))));
+  }
+  grafLinee($("#chartAl"), serie, un, {vuoto:"Servono almeno due sessioni con questo esercizio", pad:ca?0.5:2});
+  righe.unshift(riga2("Volte", `${st.length} · dal ${fmtL(st[0].data)}`), riga2("Ultima volta", `${setStr(st[st.length-1].e)} · ${fmtL(st[st.length-1].data)}`));
+  $("#alProgDet").innerHTML = righe.join("") + (conKg ? '<div class="hint">Il 1RM stimato (formula di Epley) rende confrontabili serie con carichi e ripetizioni diverse.</div>' : "");
+}
+
+function initAllen(){
+  const giorno = () => alGiorni().find(x=>x.id===alG);
+  $("#alModifica").onclick = ()=>{ alEdit = !alEdit; renderAllen(); };
+  $("#alInizia").onclick = ()=>{
+    if(S.alBozza){ toast("C'è già un allenamento in corso"); $("#alRun").scrollIntoView({behavior:"smooth"}); return; }
+    S.alBozza = bozzaDa(giorno()); save(); renderAlRun();
+    $("#alRun").scrollIntoView({behavior:"smooth", block:"start"});
+  };
+  $("#alGiorni").onclick = e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    if(b.dataset.galadd){
+      const g = {id:alId(), nome:`Giorno ${alGiorni().length+1}`, es:[nuovoEs()]};
+      alGiorni().push(g); alG = g.id; save(); renderAllen();
+      const x = $("#alGNome"); if(x){ x.focus(); x.select(); }
+      return;
+    }
+    alG = b.dataset.alg; renderAlGiorni(); renderAlScheda();
+  };
+
+  /* modifica della scheda: ogni campo si salva da solo */
+  const sc = $("#alScheda");
+  sc.addEventListener("input", e=>{
+    const t = e.target, g = giorno(); if(!g) return;
+    if(t.id==="alGNome"){ g.nome = t.value; save(); renderAlGiorni(); return; }
+    if(!t.dataset.ae || t.dataset.ae==="tipo") return;
+    g.es[+t.dataset.i][t.dataset.ae] = t.value; save();
+  });
+  sc.addEventListener("change", e=>{
+    const t = e.target, g = giorno(); if(!g || t.dataset.ae!=="tipo") return;
+    g.es[+t.dataset.i].tipo = t.value; save(); renderAlScheda();
+  });
+  sc.addEventListener("click", e=>{
+    const b = e.target.closest("button"), g = giorno(); if(!b || !g) return;
+    const d = b.dataset, gs = alGiorni();
+    if(d.gm){ const i = gs.indexOf(g), j = i + (+d.gm); if(j<0||j>=gs.length) return;
+      [gs[i],gs[j]] = [gs[j],gs[i]]; save(); renderAllen(); }
+    else if(d.gdel){
+      if(!confirm(`Eliminare il giorno «${g.nome}» dalla scheda? Lo storico degli allenamenti resta.`)) return;
+      gs.splice(gs.indexOf(g),1); alG = null; save(); renderAllen(); }
+    else if(d.em){ const i = +d.i, j = i + (+d.em); if(j<0||j>=g.es.length) return;
+      [g.es[i],g.es[j]] = [g.es[j],g.es[i]]; save(); renderAlScheda(); }
+    else if(d.edel!=null){ const x = g.es[+d.edel];
+      if(x.nome && !confirm(`Togliere «${x.nome}» da questo giorno? Lo storico dei carichi resta.`)) return;
+      g.es.splice(+d.edel,1); save(); renderAlScheda(); }
+    else if(d.esost!=null){
+      const i = +d.esost, x = $(`#alScheda input[data-ae="nome"][data-i="${i}"]`);
+      x.placeholder = `al posto di ${g.es[i].nome||"…"}`; x.value = ""; g.es[i].nome = ""; x.focus();
+      toast("Scrivi o scegli il nuovo esercizio");
+    }
+    else if(d.eadd){ g.es.push(nuovoEs()); save(); renderAlScheda();
+      const ins = $$('#alScheda input[data-ae="nome"]'); ins[ins.length-1].focus(); }
+  });
+  /* il nome vuoto lasciato da ⇄ non si salva come esercizio fantasma: alla fine delle modifiche si toglie */
+  const pulisci = ()=> alGiorni().forEach(g=>{ g.es = g.es.filter(x=>x.nome.trim()); });
+  $("#alModifica").addEventListener("click", ()=>{ if(!alEdit){ pulisci(); save(); renderAllen(); } });
+
+  /* sessione */
+  const run = $("#arEs");
+  run.addEventListener("input", e=>{
+    const t = e.target, b = S.alBozza; if(!b || !t.dataset.rf) return;
+    const es = b.es[+t.dataset.e];
+    if(t.dataset.s!=null) es.set[+t.dataset.s][t.dataset.rf] = t.value; else es[t.dataset.rf] = t.value;
+    if(es.tipo==="cardio"){ const km = pn(es.km), mn = pn(es.min), p = $(`#arEs [data-passo="${t.dataset.e}"]`);
+      if(p) p.textContent = km&&mn ? passo(mn/km)+" /km" : "—"; }
+    salvaBozza();
+  });
+  run.addEventListener("click", e=>{
+    const b = e.target.closest("button"), bz = S.alBozza; if(!b || !bz) return;
+    const d = b.dataset;
+    if(d.rok!=null){
+      const i = +d.rok, j = +d.s, x = bz.es[i].set[j];
+      if(!x.ok){
+        if(!x.kg) x.kg = placeholderDi(i,j,"kg");
+        if(!x.rip) x.rip = placeholderDi(i,j,"rip");
+        if(!pn(x.rip)) { toast("Inserisci le ripetizioni",1); renderAlRun(); return; }
+        x.ok = true; avviaTimer(parseInt(bz.es[i].rec) || 90);
+      }else x.ok = false;
+    }
+    else if(d.rcc!=null){
+      const i = +d.rcc, e = bz.es[i];
+      ["km","min"].forEach(f=>{ const x = $(`#arEs input[data-rf="${f}"][data-e="${i}"]`); if(!e[f] && x) e[f] = x.placeholder; });
+    }
+    else if(d.rxs!=null){ bz.es[+d.rxs].set.splice(+d.s,1); }
+    else if(d.radd!=null){ bz.es[+d.radd].set.push({kg:"",rip:"",ok:false}); }
+    else if(d.rcp!=null){
+      const i = +d.rcp, st = storico(bz.es[i].nome, bz.id).filter(x=>x.data<=bz.data), ul = st[st.length-1];
+      if(ul) bz.es[i].set = ul.e.set.map(x=>({kg:x.kg>0?kgf(x.kg):"", rip:String(x.rip), ok:false}));
+    }
+    else if(d.rrm!=null){
+      const x = bz.es[+d.rrm];
+      if((x.set.some(s=>s.kg||s.rip) || x.km || x.min) && !confirm(`Togliere «${x.nome}» da questa sessione?`)) return;
+      bz.es.splice(+d.rrm,1);
+    }
+    else return;
+    salvaBozza(); renderAlRun();
+  });
+  $("#arData").onchange = e=>{ if(S.alBozza){ S.alBozza.data = e.target.value; salvaBozza(); renderAlRun(); } };
+  $("#arDurata").oninput = e=>{ if(S.alBozza){ S.alBozza.durata = e.target.value; salvaBozza(); } };
+  $("#arNote").oninput = e=>{ if(S.alBozza){ S.alBozza.note = e.target.value; salvaBozza(); } };
+  const aggiungi = ()=>{
+    const v = $("#arAddNome").value.trim(); if(!v || !S.alBozza) return;
+    const n = nomiNoti().find(x=>chiave(x.nome)===chiave(v)) || nuovoEs(v);
+    S.alBozza.es.push(esBozza(Object.assign({}, n, {nome:n.nome||v}))); $("#arAddNome").value = "";
+    salvaBozza(); renderAllen();
+  };
+  $("#arAdd").onclick = aggiungi;
+  $("#arAddNome").onkeydown = e=>{ if(e.key==="Enter"){ e.preventDefault(); aggiungi(); } };
+  $("#arSalva").onclick = salvaAllen;
+  $("#arAnnulla").onclick = ()=>{
+    const b = S.alBozza; if(!b) return;
+    if(!bozzaVuota(b) && !confirm(b.id ? "Annullare le modifiche a questa sessione?" : "Annullare l'allenamento? Le serie inserite andranno perse.")) return;
+    S.alBozza = null; fermaTimer(); save(); renderAllen();
+  };
+  $("#arElimina").onclick = ()=>{
+    const b = S.alBozza; if(!b || !b.id) return;
+    if(!confirm(`Eliminare la sessione del ${fmtL(b.data)}? Non si può annullare.`)) return;
+    S.allen = S.allen.filter(x=>x.id!==b.id); S.alBozza = null; alAperto = null; fermaTimer();
+    save(); render(); toast("Sessione eliminata");
+  };
+
+  /* logbook */
+  $("#alLog").onclick = e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    const d = b.dataset;
+    if(d.alog){ alAperto = alAperto===d.alog ? null : d.alog; renderAlLog(); }
+    else if(d.almore){ alMostra += 12; renderAlLog(); }
+    else if(d.aledit || d.alrip){
+      if(S.alBozza && !bozzaVuota(S.alBozza) && !confirm("C'è già un allenamento in corso: sostituirlo?")) return;
+      const s = S.allen.find(x=>x.id===(d.aledit||d.alrip)); if(!s) return;
+      const g = alGiorni().find(x=>x.id===s.gid);
+      const es = s.es.map(e=>{
+        const sch = g && g.es.find(x=>chiave(x.nome)===chiave(e.nome));
+        const base = {nome:e.nome, gruppo:e.gruppo, tipo:e.tipo, rip:sch?sch.rip:"", rec:sch?sch.rec:"", tkm:sch?sch.km:""};
+        if(d.alrip) return esBozza(Object.assign({}, base, {serie:String(e.tipo==="cardio"?"":e.set.length), km:base.tkm}));
+        return Object.assign(base, e.tipo==="cardio" ? {km:e.km?kgf(e.km):"", min:e.min?String(Math.round(e.min)):"", set:[]}
+          : {km:"", min:"", set:e.set.map(x=>({kg:x.kg>0?kgf(x.kg):"", rip:String(x.rip), ok:true}))});
+      });
+      S.alBozza = d.aledit
+        ? {id:s.id, data:s.data, gid:s.gid, gnome:s.gnome, durata:s.durata?String(Math.round(s.durata)):"", note:s.note||"", es}
+        : {data:today(), gid:s.gid, gnome:s.gnome, durata:"", note:"", inizio:Date.now(), es};
+      save(); renderAlRun(); $("#alRun").scrollIntoView({behavior:"smooth", block:"start"});
+    }
+  };
+  $("#alProgSel").onchange = e=>{ alProg = e.target.value; renderAlProg(); };
+  $("#alTimer").onclick = e=>{
+    const b = e.target.closest("button"); if(!b || !alT) return;
+    if(b.dataset.tt==="0") fermaTimer(); else { alT.fine = Math.max(alT.fine, Date.now()) + 30000; alT.suonato = false; tickTimer(); }
+  };
+}
+
 /* ================= eventi ================= */
 $$("nav button").forEach(b=>b.onclick=()=>{
   $$("nav button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
@@ -3548,6 +4206,7 @@ $$("nav button").forEach(b=>b.onclick=()=>{
   if(b.dataset.t==="circ") scorriCirc();
   if(b.dataset.t==="dash") renderDash();     // calendario e foto non ridisegnano tutto
   if(b.dataset.t==="cal") renderEffetto();
+  if(b.dataset.t==="allen") renderAllen();
   window.scrollTo({top:0,behavior:"smooth"});
 });
 
