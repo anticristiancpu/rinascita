@@ -566,6 +566,45 @@
   .altimer small{font-size:11px;color:var(--dim2);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
   .altimer button{background:#141c28;border:1px solid var(--line);color:var(--dim);border-radius:99px;padding:5px 10px;
     font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+
+  /* ---------- catalogo esercizi ---------- */
+  .alth{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#e9edf2;border:1px solid var(--line);cursor:zoom-in;flex:none;display:block}
+  .ales{grid-template-columns:46px minmax(0,1fr) auto}
+  .ales .n{width:44px;height:44px;border-radius:10px;font-size:14px}
+  .aled .nmw{display:flex;gap:8px;align-items:center}
+  .aled .nmw .alth{width:34px;height:34px;border-radius:8px}
+  .are .hd .tt{display:flex;gap:10px;align-items:center;min-width:0}
+  .are .hd .alth{width:38px;height:38px;border-radius:9px}
+  .catov{position:fixed;inset:0;z-index:80;background:rgba(5,9,14,.78);display:none;align-items:flex-start;justify-content:center;
+    padding:4vh 16px;overflow:hidden}
+  .catov.on{display:flex}
+  .catp{width:100%;max-width:980px;max-height:92vh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--card),var(--card2));
+    border:1px solid var(--line);border-radius:var(--r);box-shadow:0 30px 80px -20px #000}
+  .cath{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .cath b{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+  #catBody{overflow-y:auto;padding:14px 16px 18px;-webkit-overflow-scrolling:touch}
+  .catf{margin-bottom:10px}
+  .catf2{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:10px 0 8px}
+  .catf2 input,.catf2 select{padding:8px 10px;font-size:13px}
+  .catchk{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--dim);font-weight:500;cursor:pointer}
+  .catchk input{width:16px;height:16px;accent-color:var(--acc)}
+  .catn{font-size:12px;color:var(--dim2);margin:4px 0 8px}
+  .catg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .catc{display:flex;flex-direction:column;gap:3px;text-align:left;padding:0 0 9px;border:1px solid var(--line);border-radius:12px;
+    background:#0e151f;color:inherit;font:inherit;cursor:pointer;overflow:hidden}
+  .catc:hover{border-color:var(--dim2)}
+  .catc img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#e9edf2;margin-bottom:5px}
+  .catc .cn{font-size:13px;font-weight:700;padding:0 9px;line-height:1.3}
+  .catc .cs{font-size:11.5px;color:var(--dim2);padding:0 9px}
+  .catim{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .catim img{width:100%;border-radius:10px;background:#e9edf2;aspect-ratio:4/3;object-fit:contain}
+  .catnm{font-size:19px;margin:14px 0 6px;letter-spacing:-.02em}
+  .catist{margin:12px 0 4px;padding-left:20px;color:#c3d1e4;font-size:13.5px;line-height:1.55}
+  .catist li{margin-bottom:5px}
+  .catact{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  @media(max-width:640px){ .catov{padding:0} .catp{max-height:100vh;height:100vh;border-radius:0}
+    .catf2{grid-template-columns:1fr 1fr} .catf2 input{grid-column:1/-1}
+    .catg{grid-template-columns:repeat(2,1fr);gap:8px} }
 </style>
 </head>
 <body>
@@ -894,6 +933,7 @@
       <div class="row" style="margin:4px 0 14px">
         <input type="text" id="arAddNome" list="alNomi" placeholder="Aggiungi un esercizio solo per oggi…" style="flex:1;min-width:180px;padding:8px 10px;font-size:13px">
         <button class="btn ghost sm" id="arAdd">＋ Aggiungi</button>
+        <button class="btn ghost sm" id="arCat">Dal catalogo</button>
       </div>
       <div class="row">
         <button class="btn" id="arSalva">Salva allenamento</button>
@@ -1132,6 +1172,10 @@
   <div class="rep-pag" id="repPag"></div>
 </div>
 
+<div class="catov" id="catOv"><div class="catp">
+  <div class="cath"><b id="catTit">Catalogo esercizi</b><button class="btn ghost sm" id="catX">✕ Chiudi</button></div>
+  <div id="catBody"></div>
+</div></div>
 <div class="toast" id="toast"></div>
 <script src="xls.js"></script>
 <script>
@@ -1274,9 +1318,9 @@ async function boot(){
   if(!S.giorni) S.giorni = {};
   if(!Array.isArray(S.foto)) S.foto = [];
   if(!Array.isArray(S.fasi)) S.fasi = [];
-  const seme = fixCirc(), semeA = fixAllen();
-  initForm(); initSel(); initCal(); initCirc(); initFasi(); initAllen(); initFoto(); initDash(); render(); stato();
-  if(seme || semeA) save();
+  const seme = fixCirc(), semeA = fixAllen(), semeC = fixCat();
+  initForm(); initSel(); initCal(); initCirc(); initFasi(); initAllen(); initCatalogo(); initFoto(); initDash(); render(); stato();
+  if(seme || semeA || semeC) save();
 }
 /* Le misure del foglio di calcolo entrano una volta sola: se l'utente le cancella tutte resta []. */
 function fixCirc(){
@@ -3837,7 +3881,7 @@ function renderAlScheda(){
       const mk = Math.max(...st.map(x=>maxKg(x.e)));
       best = mk>0 ? `<div class="best">max<b>${kgf(mk)} kg</b></div>` : `<div class="best">max<b>${Math.max(...st.map(x=>maxRip(x.e)))} rip</b></div>`;
     }else if(st.length) best = `<div class="best">max<b>${kgf(Math.max(...st.map(x=>x.e.km||0)))} km</b></div>`;
-    return `<div class="ales"><span class="n">${i+1}</span>
+    return `<div class="ales">${thumb(e, `<span class="n">${i+1}</span>`)}
       <div><span class="nm">${esc(e.nome)}</span><span class="gr">${esc(e.gruppo)}</span>${t?`<div class="tg">${t}</div>`:""}</div>${best}
       <div class="ul">${ul ? `ultima volta ${fmt(ul.data)}: <b>${setStr(ul.e)}</b>` : "mai registrato"}</div>
       ${e.note ? `<div class="nt">${esc(e.note)}</div>` : ""}</div>`;
@@ -3857,7 +3901,7 @@ function alEditHtml(g){
     </div>
     ${g.es.map((e,i)=>`<div class="aled">
       <div class="cmp">
-        <div><label>Esercizio ${i+1}</label>${inp(i,"nome",e.nome,"nome dell'esercizio",'list="alNomi"')}</div>
+        <div><label>Esercizio ${i+1}</label><div class="nmw">${thumb(e,"")}${inp(i,"nome",e.nome,"nome dell'esercizio",'list="alNomi"')}</div></div>
         <div><label>Gruppo</label>${inp(i,"gruppo",e.gruppo,"es. Petto",'list="alGrp"')}</div>
         <div><label>Tipo</label><select data-ae="tipo" data-i="${i}">
           <option value="forza"${e.tipo!=="cardio"?" selected":""}>Pesi</option>
@@ -3866,7 +3910,7 @@ function alEditHtml(g){
       <div class="az">
         <button class="btn ghost sm" data-em="-1" data-i="${i}" ${i===0?"disabled":""} title="Sposta su">↑</button>
         <button class="btn ghost sm" data-em="1" data-i="${i}" ${i===g.es.length-1?"disabled":""} title="Sposta giù">↓</button>
-        <button class="btn ghost sm" data-esost="${i}" title="Sostituisci con un altro esercizio">⇄</button>
+        <button class="btn ghost sm" data-esost="${i}" title="Sostituisci dal catalogo, o collega le foto">⇄</button>
         <button class="btn ghost sm" data-edel="${i}" title="Togli dalla scheda" style="color:var(--bad)">✕</button>
       </div>
       <div class="cmp2">${e.tipo==="cardio"
@@ -3876,8 +3920,9 @@ function alEditHtml(g){
            <div><label>Recupero (s)</label>${inp(i,"rec",e.rec,"90",'inputmode="numeric"')}</div><div></div>`}
         <div><label>Note</label>${inp(i,"note",e.note,"presa, macchina, tempo…")}</div>
       </div></div>`).join("")}
-    <div class="row" style="margin-top:4px"><button class="btn ghost sm" data-eadd="1">＋ Aggiungi esercizio</button></div>
-    <div class="hint">Le modifiche si salvano da sole. Per sostituire un esercizio cambiagli il nome o usa ⇄:
+    <div class="row" style="margin-top:4px"><button class="btn sm" data-ecat="1">＋ Dal catalogo</button><button class="btn ghost sm" data-eadd="1">＋ Esercizio a mano</button></div>
+    <div class="hint">Le modifiche si salvano da sole. Con ⇄ sostituisci un esercizio con uno del catalogo, oppure gli colleghi solo le foto.
+      Puoi anche cambiargli il nome a mano:
       i carichi restano legati al nome, così tornando a un esercizio già fatto ritrovi il suo storico.</div>`;
 }
 
@@ -3889,7 +3934,8 @@ function bozzaDa(g){
 function esBozza(e){
   const st = storico(e.nome), ul = st[st.length-1];
   const n = parseInt(e.serie) || (ul && ul.e.set ? ul.e.set.length : 0) || 3;
-  return {nome:e.nome, gruppo:e.gruppo||"", tipo:e.tipo||"forza", rip:e.rip||"", rec:e.rec||"",
+  const c = e.cat ? e : catDi(e.nome);
+  return {nome:e.nome, gruppo:e.gruppo||"", tipo:e.tipo||"forza", rip:e.rip||"", rec:e.rec||"", cat:c?c.cat:"", img:c?c.img:"",
     km:"", min:"", tkm:e.km||"", set:e.tipo==="cardio" ? [] : Array.from({length:n},()=>({kg:"",rip:"",ok:false}))};
 }
 const bozzaVuota = b => b.es.every(e=> !e.km && !e.min && e.set.every(x=>!x.kg && !x.rip));
@@ -3911,7 +3957,7 @@ function arEsHtml(b, e, i){
   const st = storico(e.nome, b.id).filter(x=>x.data<=b.data), ul = st[st.length-1];
   const t = target(e.tipo==="cardio" ? {tipo:"cardio", km:e.tkm} : {serie:e.set.length, rip:e.rip, rec:e.rec});
   const prev = ul ? `ultima volta ${fmt(ul.data)}: <b>${setStr(ul.e)}</b>` : "prima volta";
-  const hd = `<div class="hd"><b>${esc(e.nome)}</b><span class="tg" style="font-size:12.5px;color:var(--dim)">${t}</span></div>
+  const hd = `<div class="hd"><span class="tt">${thumb(e.cat?e:catDi(e.nome),"")}<b>${esc(e.nome)}</b></span><span class="tg" style="font-size:12.5px;color:var(--dim)">${t}</span></div>
     <div class="prev">${prev}</div>`;
   const piedi = `<button class="btn ghost sm" data-rrm="${i}" style="margin-left:auto;color:var(--dim2)">Togli</button>`;
   if(e.tipo==="cardio"){
@@ -3945,10 +3991,10 @@ function salvaAllen(){
   const es = b.es.map(e=>{
     if(e.tipo==="cardio"){
       const km = pn(e.km), min = pn(e.min);
-      return km||min ? {nome:e.nome, gruppo:e.gruppo, tipo:"cardio", km:km||0, min:min||0} : null;
+      return km||min ? Object.assign({nome:e.nome, gruppo:e.gruppo, tipo:"cardio", km:km||0, min:min||0}, e.cat?{cat:e.cat, img:e.img}:{}) : null;
     }
     const set = e.set.map(x=>({kg:Math.max(0,pn(x.kg)||0), rip:Math.round(pn(x.rip)||0)})).filter(x=>x.rip>0);
-    return set.length ? {nome:e.nome, gruppo:e.gruppo, tipo:"forza", set} : null;
+    return set.length ? Object.assign({nome:e.nome, gruppo:e.gruppo, tipo:"forza", set}, e.cat?{cat:e.cat, img:e.img}:{}) : null;
   }).filter(Boolean);
   if(!es.length) return toast("Compila almeno una serie: servono le ripetizioni",1);
   const auto = b.inizio && !b.id ? Math.round((Date.now()-b.inizio)/6e4) : 0;
@@ -4094,9 +4140,14 @@ function initAllen(){
       if(x.nome && !confirm(`Togliere «${x.nome}» da questo giorno? Lo storico dei carichi resta.`)) return;
       g.es.splice(+d.edel,1); save(); renderAlScheda(); }
     else if(d.esost!=null){
-      const i = +d.esost, x = $(`#alScheda input[data-ae="nome"][data-i="${i}"]`);
-      x.placeholder = `al posto di ${g.es[i].nome||"…"}`; x.value = ""; g.es[i].nome = ""; x.focus();
-      toast("Scrivi o scegli il nuovo esercizio");
+      const i = +d.esost, x = g.es[i];
+      apriCatalogo({titolo:`Sostituisci «${x.nome||"esercizio"}»`, mus:musDi(x), tipo:x.tipo==="cardio"?"cardio":"forza",
+        azione:"Sostituisci", sost:x.nome, foto:x.nome ? f=>{ Object.assign(x, f); save(); renderAllen(); } : null,
+        scegli:n=>{ Object.assign(x, n, {note:""}); save(); renderAllen(); toast(`«${n.nome}» nella scheda`); }});
+    }
+    else if(d.ecat){
+      apriCatalogo({titolo:`Aggiungi a «${g.nome}»`, mus:musDi(g.es.find(x=>x.cat||x.gruppo)), tipo:"forza", azione:`Aggiungi a ${g.nome}`,
+        scegli:n=>{ g.es = g.es.filter(x=>x.nome.trim()); g.es.push(Object.assign(nuovoEs(), n)); save(); renderAllen(); toast(`«${n.nome}» aggiunto`); }});
     }
     else if(d.eadd){ g.es.push(nuovoEs()); save(); renderAlScheda();
       const ins = $$('#alScheda input[data-ae="nome"]'); ins[ins.length-1].focus(); }
@@ -4155,6 +4206,9 @@ function initAllen(){
     salvaBozza(); renderAllen();
   };
   $("#arAdd").onclick = aggiungi;
+  $("#arCat").onclick = ()=>{ if(!S.alBozza) return;
+    apriCatalogo({titolo:"Aggiungi a questa sessione", tipo:"forza", azione:"Aggiungi alla sessione",
+      scegli:n=>{ S.alBozza.es.push(esBozza(Object.assign(nuovoEs(), n))); salvaBozza(); renderAllen(); }}); };
   $("#arAddNome").onkeydown = e=>{ if(e.key==="Enter"){ e.preventDefault(); aggiungi(); } };
   $("#arSalva").onclick = salvaAllen;
   $("#arAnnulla").onclick = ()=>{
@@ -4197,6 +4251,179 @@ function initAllen(){
     const b = e.target.closest("button"); if(!b || !alT) return;
     if(b.dataset.tt==="0") fermaTimer(); else { alT.fine = Math.max(alT.fine, Date.now()) + 30000; alT.suonato = false; tickTimer(); }
   };
+}
+
+/* ================= catalogo esercizi: free-exercise-db ================= */
+/* https://github.com/yuhonas/free-exercise-db — pubblico dominio (Unlicense). Il file (circa 1 MB) e le foto
+   vengono letti da GitHub solo quando servono: è l'unica parte della sezione che ha bisogno della rete. */
+const CAT_URL = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json";
+const CAT_IMG = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
+const MUSC = {chest:"Petto", shoulders:"Spalle", triceps:"Tricipiti", biceps:"Bicipiti", forearms:"Avambracci",
+  lats:"Dorsali", "middle back":"Dorso centrale", "lower back":"Lombari", traps:"Trapezio", abdominals:"Addominali",
+  quadriceps:"Quadricipiti", hamstrings:"Femorali", glutes:"Glutei", calves:"Polpacci",
+  adductors:"Adduttori", abductors:"Abduttori", neck:"Collo"};
+/* dal muscolo principale al gruppo della scheda, e ritorno */
+const M2G = {chest:"Petto", shoulders:"Spalle", triceps:"Tricipiti", biceps:"Bicipiti", forearms:"Avambracci",
+  lats:"Dorso", "middle back":"Dorso", "lower back":"Dorso", traps:"Trapezio", abdominals:"Addome",
+  quadriceps:"Gambe", hamstrings:"Gambe", glutes:"Gambe", calves:"Gambe", adductors:"Gambe", abductors:"Gambe", neck:"Collo"};
+const G2M = {petto:"chest", spalle:"shoulders", tricipiti:"triceps", bicipiti:"biceps", avambracci:"forearms",
+  dorso:"lats", dorsali:"lats", schiena:"lats", lombari:"lower back", trapezio:"traps", addome:"abdominals",
+  addominali:"abdominals", gambe:"quadriceps", quadricipiti:"quadriceps", femorali:"hamstrings", glutei:"glutes",
+  polpacci:"calves", collo:"neck"};
+const ATTR = {barbell:"Bilanciere", dumbbell:"Manubri", cable:"Cavi", machine:"Macchina", "body only":"Corpo libero",
+  kettlebells:"Kettlebell", bands:"Elastici", "e-z curl bar":"Bilanciere EZ", "medicine ball":"Palla medica",
+  "exercise ball":"Fitball", "foam roll":"Foam roller", other:"Altro"};
+const CATG = {forza:"Forza", cardio:"Cardio", stretching:"Stretching", plyometrics:"Pliometria", tutti:"Tutti i tipi"};
+const FORZA = ["strength","powerlifting","olympic weightlifting","strongman"];
+const LIV = {beginner:"principiante", intermediate:"intermedio", expert:"esperto"};
+/* la scheda di Scheda.xlsx collegata alle foto del catalogo */
+const CAT_SEED = {"panca piana":"Barbell_Bench_Press_-_Medium_Grip", "croci":"Dumbbell_Flyes",
+  "distensioni con manubri":"Dumbbell_Bench_Press", "chest press":"Leverage_Chest_Press",
+  "curl con bilanciere":"Barbell_Curl", "curl alternato":"Dumbbell_Alternate_Bicep_Curl", "hammer curl":"Hammer_Curls",
+  "military press":"Standing_Military_Press", "alzate laterali":"Side_Lateral_Raise", "tirate al mento":"Upright_Barbell_Row",
+  "shrugs":"Barbell_Shrug", "tricipiti al cavo alto":"Triceps_Pushdown",
+  "french press alternato in piedi":"Standing_One-Arm_Dumbbell_Triceps_Extension", "dips":"Dips_-_Triceps_Version",
+  "lat machine":"Wide-Grip_Lat_Pulldown", "rematore al cavo alto":"Seated_Cable_Rows",
+  "rematore con bilanciere":"Bent_Over_Barbell_Row", "rematore poggiato alla panca":"One-Arm_Dumbbell_Row",
+  "stacchi":"Barbell_Deadlift", "squat":"Barbell_Squat", "leg extension":"Leg_Extensions", "leg curl":"Lying_Leg_Curls"};
+function fixCat(){
+  if(S.scheda.catV) return false;
+  S.scheda.giorni.forEach(g=>g.es.forEach(e=>{ const c = CAT_SEED[chiave(e.nome)]; if(c && !e.cat){ e.cat = c; e.img = c+"/0.jpg"; } }));
+  S.scheda.catV = 1;
+  return true;
+}
+
+let CAT = null, catP = null;
+function caricaCatalogo(){
+  if(CAT) return Promise.resolve(CAT);
+  if(!catP) catP = fetch(CAT_URL).then(r=>{ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    .then(j=>{ CAT = j.filter(e=>e.images && e.images.length).sort((a,b)=>a.name.localeCompare(b.name)); return CAT; })
+    .catch(e=>{ catP = null; throw e; });
+  return catP;
+}
+const catImg = p => CAT_IMG + p.split("/").map(encodeURIComponent).join("/");
+/* la foto di un esercizio: dalla scheda o dallo storico, cercando per nome */
+function catDi(nome){
+  const k = chiave(nome);
+  for(const g of alGiorni()) for(const e of g.es) if(e.cat && chiave(e.nome)===k) return e;
+  for(const s of S.allen) for(const e of s.es) if(e.cat && chiave(e.nome)===k) return e;
+  return null;
+}
+const thumb = (e, alt) => e && e.cat
+  ? `<img class="alth" loading="lazy" alt="" src="${catImg(e.img||e.cat+"/0.jpg")}" data-catinfo="${esc(e.cat)}" title="Scheda dell'esercizio" onerror="this.style.visibility='hidden'">`
+  : alt;
+
+/* stato dell'elenco: opt dice cosa fare dell'esercizio scelto */
+let catS = {mus:"", attr:"", tipo:"forza", q:"", sec:false, n:48, opt:{}};
+
+function apriCatalogo(opt){
+  catS = Object.assign(catS, {n:48, q:"", opt:opt||{}});
+  if(opt && opt.mus!=null) catS.mus = opt.mus;
+  if(opt && opt.tipo) catS.tipo = opt.tipo;
+  $("#catTit").textContent = opt.titolo || "Catalogo esercizi";
+  $("#catOv").classList.add("on"); document.body.style.overflow = "hidden";
+  const b = $("#catBody");
+  b.innerHTML = '<div class="empty">Carico il catalogo…</div>';
+  caricaCatalogo().then(()=>{ if(opt.det) catDettaglio(opt.det); else catElenco(); })
+    .catch(()=>{ b.innerHTML = `<div class="empty">Catalogo non raggiungibile: serve la connessione a Internet.<br><br>
+      <button class="btn ghost sm" id="catRiprova">Riprova</button></div>`;
+      $("#catRiprova").onclick = ()=>apriCatalogo(opt); });
+}
+function chiudiCatalogo(){ $("#catOv").classList.remove("on"); document.body.style.overflow = ""; }
+/* a quale muscolo pensare aprendo il catalogo: quello dell'esercizio, altrimenti il gruppo scritto nella scheda */
+function musDi(e){
+  if(e && e.cat && CAT){ const c = CAT.find(x=>x.id===e.cat); if(c) return c.primaryMuscles[0]||""; }
+  const g = chiave(e && e.gruppo).split(/[\/,\s]+/).find(x=>G2M[x]);
+  return g ? G2M[g] : "";
+}
+
+function catElenco(){
+  const b = $("#catBody");
+  b.innerHTML = `<div class="catf">
+      <div class="sel" id="catMus"><button data-m="" class="${catS.mus?"":"on"}">Tutti</button>${Object.keys(MUSC).map(m=>
+        `<button data-m="${m}" class="${catS.mus===m?"on":""}">${MUSC[m]}</button>`).join("")}</div>
+      <div class="catf2">
+        <input type="search" id="catQ" placeholder="Cerca per nome (in inglese: curl, press, row…)" value="${esc(catS.q)}">
+        <select id="catAttr"><option value="">Qualsiasi attrezzo</option>${Object.keys(ATTR).map(a=>
+          `<option value="${a}"${catS.attr===a?" selected":""}>${ATTR[a]}</option>`).join("")}</select>
+        <select id="catTipo">${Object.keys(CATG).map(t=>`<option value="${t}"${catS.tipo===t?" selected":""}>${CATG[t]}</option>`).join("")}</select>
+      </div>
+      <label class="catchk"><input type="checkbox" id="catSec"${catS.sec?" checked":""}> anche dove il muscolo lavora come secondario</label>
+    </div>
+    <div id="catRis"></div>
+    <div class="hint">Esercizi e foto da <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">free-exercise-db</a>,
+      di pubblico dominio: nomi e istruzioni sono in inglese, il nome nella scheda lo scegli tu.</div>`;
+  $("#catMus").onclick = e=>{ const x = e.target.closest("button"); if(!x) return;
+    catS.mus = x.dataset.m; catS.n = 48; $$("#catMus button").forEach(y=>y.classList.toggle("on", y===x)); catRis(); };
+  $("#catQ").oninput = e=>{ catS.q = e.target.value; catS.n = 48; catRis(); };
+  $("#catAttr").onchange = e=>{ catS.attr = e.target.value; catS.n = 48; catRis(); };
+  $("#catTipo").onchange = e=>{ catS.tipo = e.target.value; catS.n = 48; catRis(); };
+  $("#catSec").onchange = e=>{ catS.sec = e.target.checked; catS.n = 48; catRis(); };
+  catRis();
+}
+function catFiltrati(){
+  const q = catS.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return CAT.filter(e=>
+    (!catS.mus || e.primaryMuscles.indexOf(catS.mus)>=0 || (catS.sec && (e.secondaryMuscles||[]).indexOf(catS.mus)>=0))
+    && (!catS.attr || e.equipment===catS.attr)
+    && (catS.tipo==="tutti" || (catS.tipo==="forza" ? FORZA.indexOf(e.category)>=0 : e.category===catS.tipo))
+    && q.every(w=>e.name.toLowerCase().indexOf(w)>=0));
+}
+function catRis(){
+  const ff = catFiltrati(), el = $("#catRis");
+  if(!ff.length){ el.innerHTML = '<div class="empty">Nessun esercizio con questi filtri.</div>'; return; }
+  el.innerHTML = `<div class="catn">${ff.length} eserciz${ff.length===1?"io":"i"}</div><div class="catg">${ff.slice(0,catS.n).map(e=>
+    `<button class="catc" data-cid="${esc(e.id)}"><img loading="lazy" alt="" src="${catImg(e.images[0])}">
+      <span class="cn">${esc(e.name)}</span>
+      <span class="cs">${[ATTR[e.equipment]||"", e.primaryMuscles.map(m=>MUSC[m]||m).join(", ")].filter(Boolean).join(" · ")}</span></button>`).join("")}</div>
+    ${ff.length>catS.n ? `<div class="row" style="justify-content:center;margin:12px 0"><button class="btn ghost sm" id="catPiu">Mostra altri ${Math.min(48,ff.length-catS.n)}</button></div>` : ""}`;
+  const p = $("#catPiu"); if(p) p.onclick = ()=>{ catS.n += 48; catRis(); };
+}
+function catDettaglio(id){
+  const e = CAT.find(x=>x.id===id), b = $("#catBody"), o = catS.opt;
+  if(!e){ b.innerHTML = '<div class="empty">Esercizio non trovato nel catalogo.</div>'; return; }
+  const nomeDef = o.nome!=null ? o.nome : e.name;
+  const riga = (k,v) => v ? `<div class="mrow"><span>${k}</span><span>${v}</span></div>` : "";
+  b.innerHTML = `${o.det ? "" : `<button class="btn ghost sm" id="catInd" style="margin-bottom:12px">‹ Torna all'elenco</button>`}
+    <div class="catim">${e.images.slice(0,2).map(p=>`<img alt="" src="${catImg(p)}">`).join("")}</div>
+    <h3 class="catnm">${esc(e.name)}</h3>
+    ${riga("Muscoli principali", e.primaryMuscles.map(m=>MUSC[m]||m).join(", "))}
+    ${riga("Muscoli secondari", (e.secondaryMuscles||[]).map(m=>MUSC[m]||m).join(", "))}
+    ${riga("Attrezzo", ATTR[e.equipment]||"")}
+    ${riga("Livello", LIV[e.level]||"")}
+    ${riga("Movimento", e.mechanic==="compound" ? "multiarticolare" : e.mechanic==="isolation" ? "di isolamento" : "")}
+    ${(e.instructions||[]).length ? `<ol class="catist">${e.instructions.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+    ${o.scegli ? `<div class="catact">
+      <div class="field"><label>Nome nella scheda</label><input id="catNome" maxlength="60" value="${esc(nomeDef)}"></div>
+      <div class="row"><button class="btn" id="catOk">${esc(o.azione||"Aggiungi")}</button>
+        ${o.foto ? `<button class="btn ghost sm" id="catFoto">Tieni «${esc(o.sost)}», usa solo le foto</button>` : ""}</div>
+      ${o.sost ? `<div class="hint">Cambiando nome l'esercizio riparte da zero nel logbook; lo storico di «${esc(o.sost)}» resta.</div>` : ""}
+    </div>` : ""}`;
+  $("#catBody").scrollTop = 0;
+  const ind = $("#catInd"); if(ind) ind.onclick = catElenco;
+  const ok = $("#catOk");
+  if(ok) ok.onclick = ()=>{
+    const nome = $("#catNome").value.trim(); if(!nome) return toast("Scrivi il nome",1);
+    o.scegli({cat:e.id, img:e.images[0], nome, gruppo:M2G[e.primaryMuscles[0]]||"", tipo:e.category==="cardio"?"cardio":"forza"});
+    chiudiCatalogo();
+  };
+  const fo = $("#catFoto");
+  if(fo) fo.onclick = ()=>{ o.foto({cat:e.id, img:e.images[0]}); chiudiCatalogo(); };
+}
+
+function initCatalogo(){
+  $("#catX").onclick = chiudiCatalogo;
+  $("#catOv").addEventListener("click", e=>{ if(e.target.id==="catOv") chiudiCatalogo(); });
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape" && $("#catOv").classList.contains("on")) chiudiCatalogo(); });
+  $("#catBody").addEventListener("click", e=>{
+    const c = e.target.closest(".catc"); if(c) catDettaglio(c.dataset.cid);
+  });
+  /* tocco sulla foto in miniatura: la scheda dell'esercizio, solo da leggere */
+  $("#allen").addEventListener("click", e=>{
+    const t = e.target.closest("[data-catinfo]"); if(!t) return;
+    e.preventDefault(); e.stopPropagation();
+    apriCatalogo({det:t.dataset.catinfo, titolo:"Scheda dell'esercizio"});
+  }, true);
 }
 
 /* ================= eventi ================= */

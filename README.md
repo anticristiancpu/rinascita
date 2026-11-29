@@ -68,7 +68,15 @@ arriva dal file `Scheda.xlsx`): per ogni esercizio gruppo muscolare, serie,
 ripetizioni, recupero e note, oppure i km per il cardio. Da **Modifica scheda**
 aggiungi, togli, riordini o sostituisci gli esercizi e crei, rinomini o sposti i
 giorni; i carichi restano legati al nome dell'esercizio, quindi tornando a uno
-già fatto ritrovi il suo storico. **Inizia allenamento** apre la sessione del
+già fatto ritrovi il suo storico. **Dal catalogo** pesca tra circa 870 esercizi
+con due foto ciascuno (posizione iniziale e finale), filtrati per muscolo,
+attrezzo e tipo, con muscoli coinvolti e istruzioni; il nome nella scheda lo
+scegli tu. Con ⇄ un esercizio si sostituisce con uno del catalogo, oppure gli si
+collegano solo le foto. Le miniature compaiono nella scheda e durante
+l'allenamento, e toccandole si apre la scheda dell'esercizio. Il catalogo è
+[free-exercise-db](https://github.com/yuhonas/free-exercise-db), di pubblico
+dominio, con nomi e istruzioni in inglese: file e foto vengono letti da GitHub
+solo quando servono, quindi senza rete restano soltanto le foto. **Inizia allenamento** apre la sessione del
 giorno con i carichi dell'ultima volta già suggeriti: spunti ✓ una serie per
 confermarla (parte il timer di recupero), oppure scrivi kg e ripetizioni. La
 sessione in corso si salva da sola, si può chiudere l'app e riprenderla; al
@@ -97,8 +105,8 @@ l'originale resta intatto. **Allinea automaticamente** riconosce spalle,
 bacino, ginocchia e caviglie nelle due foto e calcola zoom e spostamento da
 solo: il riconoscitore ([MediaPipe Pose](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker),
 circa 10 MB) viene scaricato da Internet solo al primo utilizzo e gira nel
-browser, le foto non vengono inviate a nessuno. È l'unica funzione che ha
-bisogno della rete. Le foto vengono
+browser, le foto non vengono inviate a nessuno. Insieme al catalogo degli
+esercizi, è l'unica funzione che ha bisogno della rete. Le foto vengono
 ridimensionate (lato lungo 1600 px) e ripulite dai dati EXIF, GPS compreso,
 già nel browser prima dell'invio. Serve il server: aprendo `index.html` a mano
 la sezione resta disattivata.
