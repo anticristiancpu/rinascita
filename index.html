@@ -605,6 +605,104 @@
   @media(max-width:640px){ .catov{padding:0} .catp{max-height:100vh;height:100vh;border-radius:0}
     .catf2{grid-template-columns:1fr 1fr} .catf2 input{grid-column:1/-1}
     .catg{grid-template-columns:repeat(2,1fr);gap:8px} }
+
+  /* ---------- allenamento: gerarchia ---------- */
+  .alhero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;
+    padding:20px 22px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));
+    background:radial-gradient(520px 220px at 0% 0%,color-mix(in srgb,var(--c) 18%,transparent),transparent 70%),
+      linear-gradient(180deg,var(--card),var(--card2))}
+  .alhero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+  .alh-k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--c);font-weight:800}
+  .alh-t{font-size:28px;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin:4px 0 3px}
+  .alh-m{font-size:13.5px;color:var(--dim)}
+  .alh-th{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+  .alh-th .alth{width:46px;height:46px}
+  .alh-r{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}
+  .alh-go{font-size:17px;padding:14px 30px;border-radius:12px;box-shadow:0 10px 26px -10px rgba(61,220,151,.7)}
+  .alh-s{font-size:12.5px;color:var(--dim)}
+  .alh-alt{background:none;border:0;color:var(--dim2);font:inherit;font-size:12.5px;cursor:pointer;padding:0}
+  .alh-alt:hover{color:var(--txt)}
+  @media(max-width:700px){ .alhero{grid-template-columns:1fr;padding:18px} .alh-r{align-items:stretch;text-align:left}
+    .alh-go{width:100%} .alh-alt{align-self:flex-start} .alh-t{font-size:24px} .alh-th .alth{width:40px;height:40px} }
+  .alth.vuota{display:grid;place-items:center;background:#0d141d;color:var(--dim2);font-size:13px;font-weight:800;cursor:default}
+
+  .alwk{display:flex;gap:4px;margin-top:2px}
+  .alwk span{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:10.5px;font-weight:700;
+    background:#0d141d;border:1px solid var(--line);color:var(--dim2)}
+  .alwk span.on{background:color-mix(in srgb,var(--c) 22%,#0d141d);border-color:var(--c);color:var(--txt)}
+  .alwk span.oggi{outline:1px dashed var(--dim2);outline-offset:1px}
+
+  .algd{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:14px}
+  @media(max-width:640px){ .algd{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(150px,46%);
+    overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin-right:-16px;padding-right:16px} }
+  .algc{display:flex;flex-direction:column;gap:2px;text-align:left;padding:11px 12px 11px 14px;border-radius:12px;cursor:pointer;
+    background:#0e151f;border:1px solid var(--line);color:inherit;font:inherit;position:relative;overflow:hidden}
+  .algc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);opacity:.55}
+  .algc:hover{border-color:var(--dim2)}
+  .algc.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#0e151f)}
+  .algc.on::before{opacity:1}
+  .algc .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim2);font-weight:700;display:flex;gap:6px;align-items:center;white-space:nowrap}
+  .algc .k i{margin-left:auto;font-style:normal;color:#06231a;background:var(--acc);border-radius:99px;padding:0 6px;font-size:9.5px;letter-spacing:.04em}
+  .algc b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .algc .s{font-size:12px;color:var(--dim)}
+  .algc.add{border-style:dashed;justify-content:center;align-items:center;color:var(--dim)}
+  .algc.add::before{display:none}
+
+  .alsh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:0 0 12px;margin-bottom:2px;border-bottom:1px solid var(--line)}
+  .alsh b{font-size:17px;letter-spacing:-.02em}
+  .alsh span{color:var(--dim2);font-size:13px;margin-left:8px}
+  .algrp{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim2);font-weight:800;padding:14px 4px 2px}
+  .ales{grid-template-columns:52px minmax(0,1fr) auto;gap:0 14px;align-items:start;padding:10px 4px}
+  .algrp+.ales{border-top:0}
+  .ales .alth,.ales .n{width:52px;height:52px;border-radius:11px}
+  .ales .mid{min-width:0}
+  .ales .nm{font-size:15px;font-weight:700;line-height:1.3}
+  .ales .tg{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+  .ales .tg span{font-size:11.5px;font-weight:600;color:var(--dim);background:#0d141d;border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+  .ales .ul{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-top:6px;grid-column:auto}
+  .ales .ul .q{font-size:11.5px;color:var(--dim2);margin-right:4px}
+  .ales .nt{grid-column:auto;margin-top:4px}
+  .ales .best{text-align:right;font-size:11px;color:var(--dim2);align-self:center}
+  .ales .best b{display:block;font-size:20px;font-weight:800;color:var(--txt);letter-spacing:-.02em;line-height:1.1}
+  .sp{display:inline-block;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:#c9d6e6;
+    background:#101925;border:1px solid #223047;border-radius:6px;padding:1px 6px;white-space:nowrap}
+  .sp i{font-style:normal;color:var(--dim2);font-weight:600}
+  .sps{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+
+  .algrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:start}
+  @media(min-width:1101px){ .algrid>.card:first-child{position:sticky;top:12px} }
+  @media(max-width:1100px){ .algrid{grid-template-columns:1fr} }
+  .alps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .alps1{background:#0e151f;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .alps1 .l{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim2);font-weight:700}
+  .alps1 .v{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:2px;font-variant-numeric:tabular-nums}
+  .alps1 .v small{font-size:12px;color:var(--dim);font-weight:600;margin-left:2px}
+  .alps1 .n{font-size:11.5px;color:var(--dim);margin-top:2px}
+  @media(max-width:560px){ .alps{grid-template-columns:1fr 1fr} .alps1:last-child{grid-column:1/-1} .alps1 .v{font-size:19px} }
+
+  .alwh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:12px 4px 6px;
+    font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim2)}
+  .alwh:first-child{padding-top:0}
+  .alwh b{color:var(--dim);font-weight:800}
+  .alwh span{text-transform:none;letter-spacing:0;font-size:12px}
+  .alog{border-top:0;border:1px solid var(--line);border-radius:11px;margin-bottom:6px;position:relative;overflow:hidden;background:#0e151f}
+  .alog::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+  .alog>button{grid-template-columns:minmax(0,1fr) auto 18px;padding:9px 10px 9px 14px;border-radius:0}
+  .alog .t{font-size:14.5px}
+  .alog .v{grid-row:auto;font-size:14px}
+  .alog .s{grid-column:1/3}
+  .alog .ch{grid-row:1/3;grid-column:3;align-self:center;color:var(--dim2);font-size:12px;text-align:center}
+  .alog.ap{border-color:color-mix(in srgb,var(--c) 50%,var(--line))}
+  .alog .det{padding:2px 12px 12px 14px;border-top:1px solid #1b2432}
+  .alog .det .r{align-items:center}
+
+  .alrun-k{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);font-weight:800;margin-bottom:2px}
+  #alRunTit{font-size:20px;text-transform:none;letter-spacing:-.02em;color:var(--txt);font-weight:800}
+  .are .cnt{font-size:12px;font-weight:800;color:var(--dim2);font-variant-numeric:tabular-nums}
+  .are.fatto{border-color:#1e4636;background:linear-gradient(180deg,rgba(61,220,151,.05),#0e151f)}
+  .are.fatto .cnt{color:var(--acc)}
+  .are.ora{border-color:var(--acc2);box-shadow:0 0 0 1px rgba(61,220,151,.25)}
 </style>
 </head>
 <body>
@@ -915,14 +1013,13 @@
 
   <!-- ============ ALLENAMENTO ============ -->
   <section id="allen">
-    <div class="grid g4" id="alKpi" style="margin-bottom:12px"></div>
-
     <!-- sessione in corso: si compila serie per serie, la bozza viene salvata a ogni modifica -->
     <div class="card alrun" id="alRun" style="display:none;margin-bottom:12px">
-      <div class="row" style="justify-content:space-between;margin-bottom:12px">
-        <h2 style="margin:0" id="alRunTit">Allenamento</h2>
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <div><div class="alrun-k">Allenamento in corso</div><h2 style="margin:0" id="alRunTit">Allenamento</h2></div>
         <span class="chip" id="alRunStato"></span>
       </div>
+      <div class="bar" style="margin-bottom:14px"><i id="arBar" style="width:0"></i></div>
       <div class="grid g4">
         <div class="field"><label>Data</label><input type="date" id="arData"></div>
         <div class="field"><label>Durata (min)</label><input type="text" inputmode="numeric" id="arDurata" placeholder="opzionale"></div>
@@ -944,29 +1041,31 @@
         compili: puoi chiudere l'app e riprenderla. Spunta ✓ una serie per far partire il recupero.</div>
     </div>
 
-    <div class="card" style="margin-bottom:12px">
+    <div class="alhero" id="alHero"></div>
+    <div class="grid g4" id="alKpi" style="margin:12px 0"></div>
+
+    <div class="card" style="margin-bottom:12px" id="alSchedaCard">
       <div class="row" style="justify-content:space-between;margin-bottom:12px">
         <h2 style="margin:0">Scheda <span class="r" id="alSchedaN"></span></h2>
-        <div class="row" style="gap:6px">
-          <button class="btn ghost sm" id="alModifica">Modifica scheda</button>
-          <button class="btn sm" id="alInizia">▶ Inizia allenamento</button>
-        </div>
+        <button class="btn ghost sm" id="alModifica">Modifica scheda</button>
       </div>
-      <div class="sel" id="alGiorni" style="margin-bottom:12px"></div>
+      <div class="algd" id="alGiorni"></div>
       <div id="alScheda"></div>
     </div>
 
-    <div class="card" style="margin-bottom:12px">
-      <h2>Logbook <span class="r" id="alLogN"></span></h2>
-      <div id="alLog"></div>
-    </div>
-
-    <div class="card">
-      <h2>Progressi <span class="r" id="alProgN"></span></h2>
-      <div class="field" style="max-width:420px"><select id="alProgSel"></select></div>
-      <svg class="chart" id="chartAl" style="height:220px"></svg>
-      <div class="legend" id="legAl"></div>
-      <div id="alProgDet"></div>
+    <div class="algrid">
+      <div class="card">
+        <h2>Progressi <span class="r" id="alProgN"></span></h2>
+        <div class="field" style="max-width:440px"><select id="alProgSel"></select></div>
+        <div class="alps" id="alPs"></div>
+        <svg class="chart" id="chartAl" style="height:220px"></svg>
+        <div class="legend" id="legAl"></div>
+        <div id="alProgDet" style="margin-top:8px"></div>
+      </div>
+      <div class="card">
+        <h2>Logbook <span class="r" id="alLogN"></span></h2>
+        <div id="alLog"></div>
+      </div>
     </div>
     <datalist id="alNomi"></datalist>
     <div class="altimer" id="alTimer"></div>
@@ -3831,60 +3930,107 @@ const nomiNoti = () => {
 
 let alG = null, alEdit = false, alAperto = null, alProg = "", alMostra = 12;
 
+/* ogni giorno della scheda ha un suo colore, lo stesso in scheda, logbook e allenamento */
+const ALCOL = ["#3ddc97","#5aa9e6","#b388f5","#f5b942","#4dd0e1","#ff8a65","#9ccc65","#f06292"];
+const colG = gid => { const i = alGiorni().findIndex(x=>x.id===gid); return i<0 ? "#8fa1bb" : ALCOL[i%ALCOL.length]; };
+const quando = d => { const n = days(d, today()); return n===0 ? "oggi" : n===1 ? "ieri" : n+" giorni fa"; };
+const setPills = e => e.tipo==="cardio" ? `<span class="sp">${cardioStr(e)}</span>`
+  : e.set.map(x=>`<span class="sp">${x.kg>0 ? `${kgf(x.kg)}<i>×</i>${x.rip}` : `${x.rip}<i> rip</i>`}</span>`).join("");
+const gruppiDi = g => [...new Set(g.es.map(e=>e.gruppo).filter(Boolean))];
+const segnaposto = e => `<span class="alth vuota">${esc((e.nome||"?").trim().charAt(0).toUpperCase())}</span>`;
+
 function renderAllen(){
   if(!S.scheda) return;
   const g = alGiorni();
   if(!g.some(x=>x.id===alG)){ const p = prossimoGiorno(); alG = p ? p.id : null; }
   $("#alNomi").innerHTML = nomiNoti().map(e=>`<option value="${esc(e.nome)}">`).join("");
-  renderAlKpi(); renderAlGiorni(); renderAlScheda(); renderAlRun(); renderAlLog(); renderAlProg();
+  renderAlHero(); renderAlKpi(); renderAlGiorni(); renderAlScheda(); renderAlRun(); renderAlLog(); renderAlProg();
+}
+
+/* in cima la cosa da fare adesso: il prossimo giorno della scheda (o la sessione in corso, che lo sostituisce) */
+function renderAlHero(){
+  const el = $("#alHero");
+  if(S.alBozza){ el.style.display = "none"; return; }
+  el.style.display = "";
+  const g = prossimoGiorno(), gg = alGiorni();
+  if(!g){ el.style.setProperty("--c", "#8fa1bb");
+    el.innerHTML = `<div class="alh-l"><div class="alh-k">Scheda vuota</div><div class="alh-t">Crea il primo giorno</div>
+      <div class="alh-m">Da <b>Modifica scheda</b> aggiungi i giorni e i loro esercizi, anche dal catalogo.</div></div>`; return; }
+  const st = alSort().filter(s=>s.gid===g.id), u = st[st.length-1];
+  const dur = st.filter(s=>s.durata).map(s=>s.durata), dm = dur.length ? Math.round(dur.reduce((a,b)=>a+b,0)/dur.length) : 0;
+  el.style.setProperty("--c", colG(g.id));
+  el.innerHTML = `<div class="alh-l">
+      <div class="alh-k">Prossimo allenamento · giorno ${gg.indexOf(g)+1} di ${gg.length}</div>
+      <div class="alh-t">${esc(g.nome||"Senza nome")}</div>
+      <div class="alh-m">${g.es.length} eserciz${g.es.length===1?"io":"i"}${gruppiDi(g).length ? " · "+gruppiDi(g).map(esc).join(", ") : ""}</div>
+      <div class="alh-th">${g.es.slice(0,10).map(e=>thumb(e, segnaposto(e))).join("")}${g.es.length>10?`<span class="alth vuota">+${g.es.length-10}</span>`:""}</div>
+    </div>
+    <div class="alh-r">
+      <button class="btn alh-go" data-alstart="${g.id}">▶ Inizia</button>
+      <div class="alh-s">${u ? `l'ultima volta ${quando(u.data)}${volS(u)?` · ${mig(volS(u))} kg`:""}` : "mai fatto finora"}${dm ? ` · circa ${dm} min` : ""}</div>
+      <button class="alh-alt" data-alscegli="1">oppure scegli un altro giorno ›</button>
+    </div>`;
 }
 
 function renderAlKpi(){
-  const ss = alSort(), u = ss[ss.length-1], oggi = today(), rec = records();
+  const ss = alSort(), oggi = today(), rec = records(), lun = lunediDi(oggi);
   const tra = (a,b) => ss.filter(s=>s.data>piuGiorni(oggi,-a) && s.data<=piuGiorni(oggi,-b));
   const v7 = tra(7,0).reduce((t,s)=>t+volS(s),0), v14 = tra(14,7).reduce((t,s)=>t+volS(s),0);
   const r30 = [...new Set(ss.filter(s=>s.data>piuGiorni(oggi,-30)).flatMap(s=>rec[s.id]||[]))];
-  const mese = ss.filter(s=>s.data.slice(0,7)===oggi.slice(0,7)).length;
+  const sett = ss.filter(s=>s.data>=lun && s.data<=oggi);
+  const pallini = ["L","M","M","G","V","S","D"].map((l,i)=>{ const d = piuGiorni(lun,i), s = ss.find(x=>x.data===d);
+    return `<span class="${s?"on":""}${d===oggi?" oggi":""}"${s?` style="--c:${colG(s.gid)}" title="${esc(s.gnome)}"`:""}>${l}</span>`; }).join("");
+  const sett0 = ss.length ? Math.max(1, Math.ceil((days(ss[0].data, oggi)+1)/7)) : 1;
+  const pv = v14 ? (v7-v14)/v14*100 : null;
   const k = (l,v,n) => `<div class="card kpi"><div class="lbl">${l}</div><div class="val">${v}</div><div class="note">${n}</div></div>`;
-  const fa = u ? days(u.data, oggi) : 0;
+  const t = v => v>=1000 ? num(v/1000)+'<small>t</small>' : mig(v)+'<small>kg</small>';
   $("#alKpi").innerHTML =
-      k("Sessioni", ss.length, `questo mese ${mese} · ultimi 7 giorni ${tra(7,0).length}`)
-    + k("Ultimo allenamento", u ? fmt(u.data) : "—",
-        u ? `${esc(u.gnome||"Libero")} · ${fa===0?"oggi":fa===1?"ieri":fa+" giorni fa"}` : "registra la prima sessione")
-    + k("Volume 7 giorni", v7>=1000 ? num(v7/1000)+'<small>t</small>' : mig(v7)+'<small>kg</small>',
-        v14 ? `settimana prima ${v14>=1000?num(v14/1000)+" t":mig(v14)+" kg"}` : "kg × ripetizioni")
-    + k("Record in 30 giorni", r30.length, r30.length ? `esercizi migliorati: ${esc(r30.slice(-3).join(", "))}` : "nessun nuovo massimale");
-  const pg = prossimoGiorno();
-  $("#alSchedaN").textContent = g_n(alGiorni().length) + (pg ? ` · prossimo: ${pg.nome}` : "");
+      k("Questa settimana", `${sett.length}<small>session${sett.length===1?"e":"i"}</small>`, `<div class="alwk">${pallini}</div>`)
+    + k("Volume 7 giorni", t(v7), pv==null ? "kg × ripetizioni"
+        : `<span class="d ${pv>=0?"pos":"neg"}">${pv>=0?"▲":"▼"} ${num(Math.abs(pv),0)}%</span> sulla settimana prima`)
+    + k("Nuovi record", r30.length, r30.length ? `in 30 giorni: ${esc(r30.slice(-3).join(", "))}${r30.length>3?"…":""}` : "nessuno negli ultimi 30 giorni")
+    + k("Sessioni totali", ss.length, ss.length ? `dal ${fmt(ss[0].data)} · ${num(ss.length/sett0)} a settimana` : "registra la prima");
+  $("#alSchedaN").textContent = g_n(alGiorni().length) + " · " + alGiorni().reduce((t,g)=>t+g.es.length,0) + " esercizi";
 }
 const g_n = n => `${n} giorn${n===1?"o":"i"}`;
 
 function renderAlGiorni(){
-  const pg = prossimoGiorno();
-  $("#alGiorni").innerHTML = alGiorni().map((g,i)=>`<button data-alg="${g.id}" class="${g.id===alG?"on":""}">${i+1} · ${esc(g.nome||"Senza nome")}${
-    pg && pg.id===g.id ? ' <span style="color:var(--acc)">•</span>' : ""}</button>`).join("")
-    + (alEdit ? `<button data-galadd="1">＋ Nuovo giorno</button>` : "");
+  const pg = prossimoGiorno(), ss = alSort();
+  $("#alGiorni").innerHTML = alGiorni().map((g,i)=>{
+    const u = ss.filter(s=>s.gid===g.id).pop();
+    return `<button data-alg="${g.id}" class="algc${g.id===alG?" on":""}" style="--c:${colG(g.id)}">
+      <span class="k">Giorno ${i+1}${pg && pg.id===g.id ? '<i>prossimo</i>' : ""}</span>
+      <b>${esc(g.nome||"Senza nome")}</b>
+      <span class="s">${g.es.length} eserciz${g.es.length===1?"io":"i"} · ${u ? fmt(u.data) : "mai fatto"}</span></button>`;
+  }).join("") + (alEdit ? `<button data-galadd="1" class="algc add"><b>＋ Nuovo giorno</b></button>` : "");
   $("#alModifica").textContent = alEdit ? "Fine modifiche" : "Modifica scheda";
   $("#alModifica").className = alEdit ? "btn sm" : "btn ghost sm";
-  $("#alInizia").style.display = alEdit ? "none" : "";
 }
 
 function renderAlScheda(){
   const el = $("#alScheda"), g = alGiorni().find(x=>x.id===alG);
   if(!g){ el.innerHTML = `<div class="empty">La scheda è vuota. ${alEdit ? "Usa <b>＋ Nuovo giorno</b>." : "Usa <b>Modifica scheda</b> per creare il primo giorno."}</div>`; return; }
   if(alEdit){ el.innerHTML = alEditHtml(g); return; }
-  if(!g.es.length){ el.innerHTML = '<div class="empty">Nessun esercizio in questo giorno: aggiungili da <b>Modifica scheda</b>.</div>'; return; }
-  el.innerHTML = g.es.map((e,i)=>{
+  const testa = `<div class="alsh" style="--c:${colG(g.id)}"><div><b>${esc(g.nome||"Senza nome")}</b>
+      <span>${g.es.length} eserciz${g.es.length===1?"io":"i"}</span></div>
+      ${S.alBozza ? `<button class="btn ghost sm" data-alvai="1">Allenamento in corso ›</button>`
+                  : `<button class="btn sm" data-alstart="${g.id}">▶ Inizia questo giorno</button>`}</div>`;
+  if(!g.es.length){ el.innerHTML = testa + '<div class="empty">Nessun esercizio in questo giorno: aggiungili da <b>Modifica scheda</b>.</div>'; return; }
+  let gr = null;
+  el.innerHTML = testa + g.es.map((e,i)=>{
     const st = storico(e.nome), ul = st[st.length-1], t = target(e);
+    const cambio = chiave(e.gruppo)!==gr ? `<div class="algrp">${esc(e.gruppo||"Altro")}</div>` : "";
+    gr = chiave(e.gruppo);
     let best = "";
     if(st.length && e.tipo!=="cardio"){
       const mk = Math.max(...st.map(x=>maxKg(x.e)));
-      best = mk>0 ? `<div class="best">max<b>${kgf(mk)} kg</b></div>` : `<div class="best">max<b>${Math.max(...st.map(x=>maxRip(x.e)))} rip</b></div>`;
-    }else if(st.length) best = `<div class="best">max<b>${kgf(Math.max(...st.map(x=>x.e.km||0)))} km</b></div>`;
-    return `<div class="ales">${thumb(e, `<span class="n">${i+1}</span>`)}
-      <div><span class="nm">${esc(e.nome)}</span><span class="gr">${esc(e.gruppo)}</span>${t?`<div class="tg">${t}</div>`:""}</div>${best}
-      <div class="ul">${ul ? `ultima volta ${fmt(ul.data)}: <b>${setStr(ul.e)}</b>` : "mai registrato"}</div>
-      ${e.note ? `<div class="nt">${esc(e.note)}</div>` : ""}</div>`;
+      best = mk>0 ? `<div class="best"><b>${kgf(mk)}</b>kg max</div>` : `<div class="best"><b>${Math.max(...st.map(x=>maxRip(x.e)))}</b>rip max</div>`;
+    }else if(st.length) best = `<div class="best"><b>${kgf(Math.max(...st.map(x=>x.e.km||0)))}</b>km max</div>`;
+    return `${cambio}<div class="ales">${thumb(e, `<span class="n">${i+1}</span>`)}
+      <div class="mid"><div class="nm">${esc(e.nome)}</div>
+        ${t ? `<div class="tg">${t.split(" · ").map(x=>`<span>${x}</span>`).join("")}</div>` : ""}
+        <div class="ul">${ul ? `<span class="q">${fmt(ul.data)}</span>${setPills(ul.e)}` : `<span class="q">mai registrato</span>`}</div>
+        ${e.note ? `<div class="nt">${esc(e.note)}</div>` : ""}</div>${best}</div>`;
   }).join("");
 }
 
@@ -3950,19 +4096,23 @@ function renderAlRun(){
   const fatte = b.es.reduce((t,e)=>t+e.set.filter(x=>x.ok).length,0), tot = b.es.reduce((t,e)=>t+e.set.length,0);
   $("#alRunStato").textContent = b.id ? "sessione salvata" : `${fatte} di ${tot} serie`;
   $("#alRunStato").className = "chip" + (tot && fatte===tot ? " ok" : "");
-  $("#arEs").innerHTML = b.es.length ? b.es.map((e,i)=>arEsHtml(b,e,i)).join("")
+  $("#arBar").style.width = (tot ? fatte/tot*100 : 0)+"%";
+  const ora = b.id ? -1 : b.es.findIndex(e=>!esFatto(e));
+  $("#arEs").innerHTML = b.es.length ? b.es.map((e,i)=>arEsHtml(b,e,i,i===ora)).join("")
     : '<div class="empty" style="margin-bottom:10px">Nessun esercizio: aggiungine uno qui sotto.</div>';
 }
-function arEsHtml(b, e, i){
+const esFatto = e => e.tipo==="cardio" ? !!(pn(e.km)||pn(e.min)) : e.set.length>0 && e.set.every(x=>x.ok);
+function arEsHtml(b, e, i, ora){
+  const cls = `are${esFatto(e)?" fatto":""}${ora?" ora":""}`;
   const st = storico(e.nome, b.id).filter(x=>x.data<=b.data), ul = st[st.length-1];
   const t = target(e.tipo==="cardio" ? {tipo:"cardio", km:e.tkm} : {serie:e.set.length, rip:e.rip, rec:e.rec});
   const prev = ul ? `ultima volta ${fmt(ul.data)}: <b>${setStr(ul.e)}</b>` : "prima volta";
-  const hd = `<div class="hd"><span class="tt">${thumb(e.cat?e:catDi(e.nome),"")}<b>${esc(e.nome)}</b></span><span class="tg" style="font-size:12.5px;color:var(--dim)">${t}</span></div>
+  const hd = `<div class="hd"><span class="tt">${thumb(e.cat?e:catDi(e.nome),"")}<b>${esc(e.nome)}</b></span><span class="tg" style="font-size:12.5px;color:var(--dim)">${t}${e.tipo!=="cardio" && e.set.length ? ` <span class="cnt">· ${e.set.filter(x=>x.ok).length}/${e.set.length}</span>` : ""}</span></div>
     <div class="prev">${prev}</div>`;
   const piedi = `<button class="btn ghost sm" data-rrm="${i}" style="margin-left:auto;color:var(--dim2)">Togli</button>`;
   if(e.tipo==="cardio"){
     const km = pn(e.km), mn = pn(e.min);
-    return `<div class="are">${hd}<div class="grid g4" style="gap:8px">
+    return `<div class="${cls}">${hd}<div class="grid g4" style="gap:8px">
       <div><label>Km</label><input data-rf="km" data-e="${i}" value="${esc(e.km)}" inputmode="decimal" placeholder="${esc(e.tkm||(ul&&ul.e.km?kgf(ul.e.km):""))}"></div>
       <div><label>Minuti</label><input data-rf="min" data-e="${i}" value="${esc(e.min)}" inputmode="decimal" placeholder="${ul&&ul.e.min ? Math.round(ul.e.km && pn(e.tkm) ? ul.e.min/ul.e.km*pn(e.tkm) : ul.e.min) : ""}"></div>
       <div><label>Passo</label><div class="letto" data-passo="${i}">${km&&mn ? passo(mn/km)+" /km" : "—"}</div></div></div>
@@ -3976,7 +4126,7 @@ function arEsHtml(b, e, i){
       <input data-rf="rip" data-e="${i}" data-s="${j}" value="${esc(x.rip)}" inputmode="numeric" placeholder="${esc(p.rip)}">
       <button class="ok${x.ok?" on":""}" data-rok="${i}" data-s="${j}" title="Serie fatta">✓</button>
       <button class="x" data-rxs="${i}" data-s="${j}" title="Togli la serie">✕</button></div>`; }).join("");
-  return `<div class="are">${hd}<div class="arhd"><span>#</span><span>kg</span><span>rip</span><span></span><span></span></div>${righe}
+  return `<div class="${cls}">${hd}<div class="arhd"><span>#</span><span>kg</span><span>rip</span><span></span><span></span></div>${righe}
     <div class="row" style="margin-top:4px"><button class="btn ghost sm" data-radd="${i}">＋ Serie</button>
       ${ul ? `<button class="btn ghost sm" data-rcp="${i}">Come l'ultima volta</button>` : ""}${piedi}</div></div>`;
 }
@@ -4029,51 +4179,70 @@ function tickTimer(){
 }
 function fermaTimer(){ if(alT) clearInterval(alT.id); alT = null; const el = $("#alTimer"); if(el) el.className = "altimer"; }
 
-/* ---- logbook ---- */
+/* ---- logbook, raggruppato per settimana ---- */
 function renderAlLog(){
   const ss = alSort().reverse(), rec = records(), el = $("#alLog");
   $("#alLogN").textContent = ss.length ? `${ss.length} session${ss.length===1?"e":"i"}` : "";
-  if(!ss.length){ el.innerHTML = '<div class="empty">Ancora nessun allenamento. Scegli il giorno della scheda e premi <b>▶ Inizia allenamento</b>.</div>'; return; }
+  if(!ss.length){ el.innerHTML = '<div class="empty">Ancora nessun allenamento. Premi <b>▶ Inizia</b> qui in alto.</div>'; return; }
+  const lun = lunediDi(today()), tot = {};
+  ss.forEach(s=>{ const w = lunediDi(s.data); tot[w] = tot[w] || {n:0, v:0}; tot[w].n++; tot[w].v += volS(s); });
+  let w0 = null;
   el.innerHTML = ss.slice(0, alMostra).map(s=>{
     const r = rec[s.id]||[], v = volS(s), ap = alAperto===s.id, km = s.es.reduce((t,e)=>t+(e.km||0),0);
-    const wd = parse(s.data).toLocaleDateString("it-IT",{weekday:"short"});
-    return `<div class="alog${r.length?" pr":""}"><button data-alog="${s.id}">
-      <div class="t">${esc(s.gnome||"Allenamento libero")}<span>${wd} ${fmtL(s.data)}</span></div>
-      <div class="v">${v ? mig(v)+" kg<small>volume</small>" : km ? kgf(km)+" km<small>distanza</small>" : "—"}</div>
-      <div class="s">${s.es.length} eserciz${s.es.length===1?"io":"i"} · ${setTot(s)} serie${s.durata?` · ${Math.round(s.durata)} min`:""}</div></button>
-      ${ap ? `<div class="det">${s.es.map(e=>`<div class="r"><b>${esc(e.nome)}${r.indexOf(e.nome)>=0?'<span class="tag warn" style="margin-left:7px">record</span>':""}</b>
-        <span>${setStr(e)}</span></div>`).join("")}
+    const w = lunediDi(s.data);
+    const testa = w!==w0 ? `<div class="alwh"><b>${w===lun ? "Questa settimana" : w===piuGiorni(lun,-7) ? "Settimana scorsa" : "Settimana del "+fmt(w)}</b>
+      <span>${tot[w].n} session${tot[w].n===1?"e":"i"}${tot[w].v ? ` · ${mig(tot[w].v)} kg` : ""}</span></div>` : "";
+    w0 = w;
+    const wd = parse(s.data).toLocaleDateString("it-IT",{weekday:"short", day:"numeric", month:"short"});
+    return `${testa}<div class="alog${r.length?" pr":""}${ap?" ap":""}" style="--c:${colG(s.gid)}"><button data-alog="${s.id}">
+      <div class="t">${esc(s.gnome||"Allenamento libero")}</div>
+      <div class="v">${v ? mig(v)+" kg" : km ? kgf(km)+" km" : "—"}</div>
+      <div class="s">${wd} · ${s.es.length} eserciz${s.es.length===1?"io":"i"} · ${setTot(s)} serie${s.durata?` · ${Math.round(s.durata)} min`:""}</div>
+      <div class="ch">${ap?"▴":"▾"}</div></button>
+      ${ap ? `<div class="det">${s.es.map(e=>`<div class="r"><div><b>${esc(e.nome)}</b>${r.indexOf(e.nome)>=0?'<span class="tag warn" style="margin-left:7px">record</span>':""}</div>
+        <div class="sps">${setPills(e)}</div></div>`).join("")}
         ${s.note ? `<div class="hint" style="margin-top:8px">${esc(s.note)}</div>` : ""}
         <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-aledit="${s.id}">Modifica</button>
           <button class="btn ghost sm" data-alrip="${s.id}">Ripeti oggi</button></div></div>` : ""}</div>`;
-  }).join("") + (ss.length>alMostra ? `<div class="row" style="justify-content:center;margin-top:8px">
+  }).join("") + (ss.length>alMostra ? `<div class="row" style="justify-content:center;margin-top:10px">
     <button class="btn ghost sm" data-almore="1">Mostra altre ${Math.min(12, ss.length-alMostra)}</button></div>` : "");
 }
 
 /* ---- progressi di un esercizio ---- */
 function renderAlProg(){
   const m = new Map();
-  alSort().forEach(s=>s.es.forEach(e=>{ const k = chiave(e.nome); if(!m.has(k)) m.set(k,{nome:e.nome, n:0}); m.get(k).n++; }));
-  const lista = [...m.values()].sort((a,b)=>b.n-a.n || a.nome.localeCompare(b.nome));
+  alSort().forEach(s=>s.es.forEach(e=>{ const k = chiave(e.nome); if(!m.has(k)) m.set(k,{nome:e.nome, n:0, tipo:e.tipo}); m.get(k).n++; }));
+  const lista = [...m.values()].sort((a,b)=>a.nome.localeCompare(b.nome));
   const sel = $("#alProgSel");
   $("#alProgN").textContent = lista.length ? `${lista.length} eserciz${lista.length===1?"io":"i"} registrat${lista.length===1?"o":"i"}` : "";
   if(!lista.length){
-    sel.style.display = "none"; $("#legAl").innerHTML = ""; $("#alProgDet").innerHTML = "";
+    sel.style.display = "none"; $("#legAl").innerHTML = ""; $("#alProgDet").innerHTML = ""; $("#alPs").innerHTML = "";
     grafLinee($("#chartAl"), [], "", {vuoto:"I progressi compaiono dopo i primi allenamenti"}); return;
   }
   sel.style.display = "";
-  if(!lista.some(x=>chiave(x.nome)===chiave(alProg))) alProg = lista[0].nome;
-  sel.innerHTML = lista.map(x=>`<option value="${esc(x.nome)}"${chiave(x.nome)===chiave(alProg)?" selected":""}>${esc(x.nome)} (${x.n})</option>`).join("");
+  /* di partenza: il primo esercizio con i pesi del giorno scelto nella scheda, altrimenti il più fatto */
+  if(!lista.some(x=>chiave(x.nome)===chiave(alProg))){
+    const g = alGiorni().find(x=>x.id===alG);
+    const p = g && g.es.find(e=>e.tipo!=="cardio" && m.has(chiave(e.nome)));
+    alProg = p ? p.nome : [...lista].sort((a,b)=>b.n-a.n)[0].nome;
+  }
+  const gruppi = {};
+  lista.forEach(x=>{ const c = catDi(x.nome) || nomiNoti().find(e=>chiave(e.nome)===chiave(x.nome)); const g = (c && c.gruppo) || "Altro"; (gruppi[g] = gruppi[g]||[]).push(x); });
+  sel.innerHTML = Object.keys(gruppi).sort().map(g=>`<optgroup label="${esc(g)}">${gruppi[g].map(x=>
+    `<option value="${esc(x.nome)}"${chiave(x.nome)===chiave(alProg)?" selected":""}>${esc(x.nome)} (${x.n})</option>`).join("")}</optgroup>`).join("");
   const st = storico(alProg), ca = st[st.length-1].e.tipo==="cardio", conKg = !ca && st.some(x=>maxKg(x.e)>0);
   const leg = (c,t,dash) => `<span><i style="background:${c}${dash?";opacity:.7":""}"></i>${t}</span>`;
-  let serie, un, righe = [];
+  const ps = (l,v,n) => `<div class="alps1"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${n||""}</div></div>`;
+  let serie, un, tiles = "", righe = [];
+  const ul = st[st.length-1];
   if(ca){
-    serie = [{c:"#5aa9e6", pts:st.filter(x=>x.e.km).map(x=>[x.data, x.e.km])}];
-    un = "km"; $("#legAl").innerHTML = leg("#5aa9e6","distanza (km)");
-    const pm = st.filter(x=>x.e.km&&x.e.min), bp = pm.length ? pm.reduce((a,b)=> b.e.min/b.e.km < a.e.min/a.e.km ? b : a) : null;
-    righe.push(riga2("Distanza massima", `${kgf(Math.max(...st.map(x=>x.e.km||0)))} km`));
-    if(bp) righe.push(riga2("Passo migliore", `${passo(bp.e.min/bp.e.km)} /km · ${fmtL(bp.data)}`));
-    righe.push(riga2("Km totali", kgf(st.reduce((t,x)=>t+(x.e.km||0),0))));
+    const pm = st.filter(x=>x.e.km&&x.e.min);
+    serie = [{c:"#5aa9e6", pts:pm.map(x=>[x.data, Math.round(x.e.min/x.e.km*100)/100])}];
+    un = "min/km"; $("#legAl").innerHTML = leg("#5aa9e6","passo (min/km): più in basso è più veloce");
+    const bp = pm.length ? pm.reduce((a,b)=> b.e.min/b.e.km < a.e.min/a.e.km ? b : a) : null;
+    tiles = ps("Passo migliore", bp ? passo(bp.e.min/bp.e.km)+"<small>/km</small>" : "—", bp ? fmtL(bp.data) : "")
+      + ps("Distanza massima", kgf(Math.max(...st.map(x=>x.e.km||0)))+"<small>km</small>", "")
+      + ps("Km totali", kgf(st.reduce((t,x)=>t+(x.e.km||0),0)), `in ${st.length} uscit${st.length===1?"a":"e"}`);
   }else if(conKg){
     const w = st.filter(x=>maxKg(x.e)>0);
     serie = [{c:"#3ddc97", pts:w.map(x=>[x.data, Math.round(metrica(x.e)*10)/10])},
@@ -4081,28 +4250,38 @@ function renderAlProg(){
     un = "kg"; $("#legAl").innerHTML = leg("#3ddc97","1RM stimato") + leg("#5aa9e6","carico massimo",1);
     const top = w.reduce((a,b)=> metrica(b.e)>metrica(a.e) ? b : a), p0 = w[0], u = w[w.length-1];
     const ts = top.e.set.reduce((a,b)=> e1rm(b)>e1rm(a) ? b : a);
-    righe.push(riga2("Miglior serie", `${kgf(ts.kg)} kg × ${ts.rip} · ${fmtL(top.data)}`));
-    righe.push(riga2("1RM stimato", `${kgf(Math.round(metrica(top.e)*10)/10)} kg${w.length>1 ? ` <span style="color:var(--dim2);font-size:12px">dalla prima volta</span> ${delta(metrica(u.e)-metrica(p0.e),1)}` : ""}`));
+    tiles = ps("1RM stimato", kgf(Math.round(metrica(top.e)*10)/10)+"<small>kg</small>",
+              w.length>1 ? `${delta(metrica(u.e)-metrica(p0.e),1)} dalla prima volta` : "una sola sessione")
+      + ps("Miglior serie", `${kgf(ts.kg)}<small>kg</small> × ${ts.rip}`, fmtL(top.data))
+      + ps("Volte", st.length, `dal ${fmtL(st[0].data)}`);
     righe.push(riga2("Volume massimo in una sessione", `${mig(Math.max(...st.map(x=>volEs(x.e))))} kg`));
   }else{
     serie = [{c:"#3ddc97", pts:st.map(x=>[x.data, maxRip(x.e)])}];
     un = "rip"; $("#legAl").innerHTML = leg("#3ddc97","ripetizioni massime in una serie");
-    righe.push(riga2("Record", `${Math.max(...st.map(x=>maxRip(x.e)))} ripetizioni`));
-    righe.push(riga2("Ripetizioni totali", mig(st.reduce((t,x)=>t+x.e.set.reduce((a,b)=>a+b.rip,0),0))));
+    tiles = ps("Record", Math.max(...st.map(x=>maxRip(x.e)))+"<small>rip</small>", "in una serie")
+      + ps("Ripetizioni totali", mig(st.reduce((t,x)=>t+x.e.set.reduce((a,b)=>a+b.rip,0),0)), "")
+      + ps("Volte", st.length, `dal ${fmtL(st[0].data)}`);
   }
-  grafLinee($("#chartAl"), serie, un, {vuoto:"Servono almeno due sessioni con questo esercizio", pad:ca?0.5:2});
-  righe.unshift(riga2("Volte", `${st.length} · dal ${fmtL(st[0].data)}`), riga2("Ultima volta", `${setStr(st[st.length-1].e)} · ${fmtL(st[st.length-1].data)}`));
+  $("#alPs").innerHTML = tiles;
+  grafLinee($("#chartAl"), serie, un, {vuoto:"Servono almeno due sessioni con questo esercizio", pad:ca?0.2:2});
+  righe.unshift(`<div class="mrow"><span>Ultima volta · ${fmtL(ul.data)}</span><span class="sps">${setPills(ul.e)}</span></div>`);
   $("#alProgDet").innerHTML = righe.join("") + (conKg ? '<div class="hint">Il 1RM stimato (formula di Epley) rende confrontabili serie con carichi e ripetizioni diverse.</div>' : "");
 }
 
 function initAllen(){
   const giorno = () => alGiorni().find(x=>x.id===alG);
   $("#alModifica").onclick = ()=>{ alEdit = !alEdit; renderAllen(); };
-  $("#alInizia").onclick = ()=>{
+  const inizia = id=>{
     if(S.alBozza){ toast("C'è già un allenamento in corso"); $("#alRun").scrollIntoView({behavior:"smooth"}); return; }
-    S.alBozza = bozzaDa(giorno()); save(); renderAlRun();
+    S.alBozza = bozzaDa(alGiorni().find(x=>x.id===id)); save(); fermaTimer(); renderAllen();
     $("#alRun").scrollIntoView({behavior:"smooth", block:"start"});
   };
+  $("#allen").addEventListener("click", e=>{
+    const b = e.target.closest("[data-alstart],[data-alscegli],[data-alvai]"); if(!b) return;
+    if(b.dataset.alstart) inizia(b.dataset.alstart);
+    else if(b.dataset.alvai) $("#alRun").scrollIntoView({behavior:"smooth", block:"start"});
+    else $("#alSchedaCard").scrollIntoView({behavior:"smooth", block:"start"});
+  });
   $("#alGiorni").onclick = e=>{
     const b = e.target.closest("button"); if(!b) return;
     if(b.dataset.galadd){
@@ -4111,7 +4290,7 @@ function initAllen(){
       const x = $("#alGNome"); if(x){ x.focus(); x.select(); }
       return;
     }
-    alG = b.dataset.alg; renderAlGiorni(); renderAlScheda();
+    alG = b.dataset.alg; renderAlGiorni(); renderAlScheda(); renderAlProg();
   };
 
   /* modifica della scheda: ogni campo si salva da solo */

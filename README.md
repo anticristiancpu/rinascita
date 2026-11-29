@@ -63,7 +63,10 @@ report mensile. In fondo, l'**effetto
 delle abitudini sul peso**: per ogni abitudine il calo medio delle settimane
 in cui l'hai rispettata contro quello delle altre.
 
-**Allenamento** — scheda e logbook. La scheda è divisa in giorni (la prima
+**Allenamento** — scheda e logbook. In cima il prossimo giorno della scheda,
+con i suoi esercizi e il tasto per iniziare; sotto la settimana in corso, il
+volume, i record. Ogni giorno ha un suo colore, lo stesso in scheda, logbook e
+calendario della settimana. La scheda è divisa in giorni (la prima
 arriva dal file `Scheda.xlsx`): per ogni esercizio gruppo muscolare, serie,
 ripetizioni, recupero e note, oppure i km per il cardio. Da **Modifica scheda**
 aggiungi, togli, riordini o sostituisci gli esercizi e crei, rinomini o sposti i
@@ -81,8 +84,8 @@ giorno con i carichi dell'ultima volta già suggeriti: spunti ✓ una serie per
 confermarla (parte il timer di recupero), oppure scrivi kg e ripetizioni. La
 sessione in corso si salva da sola, si può chiudere l'app e riprenderla; al
 salvataggio il giorno viene segnato come allenamento nel calendario. Il
-logbook elenca le sessioni con volume, serie, durata e record battuti; ognuna
-si modifica o si ripete. **Progressi** mostra per ogni esercizio il 1RM stimato
+logbook elenca le sessioni settimana per settimana, con volume, serie, durata e
+record battuti; ognuna si modifica o si ripete. **Progressi** mostra per ogni esercizio il 1RM stimato
 (formula di Epley) e il carico massimo nel tempo, le ripetizioni per gli
 esercizi a corpo libero, distanza e passo per il cardio. L'ultimo allenamento e
 il prossimo giorno della scheda compaiono nel riepilogo della dashboard, il
